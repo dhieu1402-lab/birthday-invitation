@@ -1,17 +1,18 @@
 import React from 'react';
-import { Calendar, Clock, MapPin, Navigation, Sparkles, Building2, ListChecks } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { Calendar, Clock, MapPin, Navigation, Sparkles, Building2, ListChecks, UserCheck } from 'lucide-react';
+import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export const EventInfoSection: React.FC = () => {
-  const { event } = eventConfig;
+  const { config } = useInvitation();
+  const { event, rsvp } = config;
 
   const infoCards = [
     {
       icon: Clock,
       title: 'GIỜ BẮT ĐẦU BUỔI LỄ',
       value: `Khai mạc: ${event.startTime}`,
-      subtitle: 'Đón khách & chụp ảnh lưu niệm từ 17:30',
+      subtitle: event.arrivalReminder,
       iconBg: 'bg-[#e0f2fe]',
       iconColor: 'text-[#0284c7]',
     },
@@ -19,7 +20,7 @@ export const EventInfoSection: React.FC = () => {
       icon: Calendar,
       title: 'NGÀY TỔ CHỨC',
       value: event.dateDisplay,
-      subtitle: 'Rất mong Anh/Chị/Bạn sắp xếp thời gian tham dự',
+      subtitle: event.dateSubtitle,
       iconBg: 'bg-[#e0f2fe]',
       iconColor: 'text-[#1f6fac]',
     },
@@ -27,7 +28,7 @@ export const EventInfoSection: React.FC = () => {
       icon: Building2,
       title: 'ĐỊA ĐIỂM TỔ CHỨC',
       value: event.venue,
-      subtitle: 'Không gian trang trọng, ấm cúng',
+      subtitle: event.venueSubtitle,
       iconBg: 'bg-[#fef9c3]',
       iconColor: 'text-[#a9720c]',
     },
@@ -54,7 +55,7 @@ export const EventInfoSection: React.FC = () => {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#88cef4] to-[#0284c7] mx-auto mt-4 rounded-full"></div>
           <p className="text-[#0369a1] text-sm sm:text-base max-w-lg mx-auto mt-3">
-            Những thông tin quan trọng để Anh/Chị/Bạn sẵn sàng tham dự đêm tiệc trọn vẹn nhất
+            {event.sectionSubtitle}
           </p>
         </RevealOnScroll>
 
@@ -102,7 +103,7 @@ export const EventInfoSection: React.FC = () => {
                 Lịch Trình Dự Kiến
               </h3>
               <p className="text-xs sm:text-sm text-[#0369a1] mt-1">
-                Các khung giờ chính của buổi lễ kỷ niệm sinh nhật CLB
+                {event.timelineSubtitle}
               </p>
             </div>
 
@@ -128,6 +129,36 @@ export const EventInfoSection: React.FC = () => {
                   </div>
                 </RevealOnScroll>
               ))}
+            </div>
+          </RevealOnScroll>
+        )}
+
+        {/* Reception Contact Note (when designated contactPerson is configured) */}
+        {rsvp.contactPerson && (
+          <RevealOnScroll variant="up" delayMs={100} className="mb-8">
+            <div className="max-w-2xl mx-auto sn2-paper-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-[#e0f2fe] text-[#0284c7] border border-[#0284c7]/15 flex-shrink-0">
+                  <UserCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider font-bold text-[#0284c7] font-display">
+                    Đầu mối đón tiếp Quý Thầy/Cô
+                  </p>
+                  <p className="text-sm sm:text-base font-bold text-[#0c4a6e] font-display">
+                    {rsvp.contactPerson}
+                    {rsvp.contactRole ? ` (${rsvp.contactRole})` : ''}
+                  </p>
+                </div>
+              </div>
+              {rsvp.contactHotline && (
+                <a
+                  href={`tel:${rsvp.contactHotline.replace(/[^\d]/g, '')}`}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0c4a6e] text-xs font-bold font-display border border-[#0284c7]/20 transition-colors flex-shrink-0"
+                >
+                  <span>Liên hệ: {rsvp.contactHotline}</span>
+                </a>
+              )}
             </div>
           </RevealOnScroll>
         )}

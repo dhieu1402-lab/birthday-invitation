@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Clock, Sparkles, BellRing } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from './RevealOnScroll';
 
 interface TimeLeft {
@@ -12,6 +12,8 @@ interface TimeLeft {
 }
 
 export const Countdown: React.FC = () => {
+  const { config } = useInvitation();
+  const { club, event, countdown } = config;
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     days: 0,
     hours: 0,
@@ -22,7 +24,7 @@ export const Countdown: React.FC = () => {
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      const targetTime = new Date(eventConfig.event.targetDateTime).getTime();
+      const targetTime = new Date(event.targetDateTime).getTime();
       const now = new Date().getTime();
       const difference = targetTime - now;
 
@@ -54,9 +56,10 @@ export const Countdown: React.FC = () => {
     calculateTimeLeft();
     const interval = setInterval(calculateTimeLeft, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [event.targetDateTime]);
 
   const formatNumber = (num: number) => String(num).padStart(2, '0');
+  const activeMessage = countdown.activeMessage.replace('{shortName}', club.shortName);
 
   const timeUnits = [
     { label: 'Ngày', value: formatNumber(timeLeft.days) },
@@ -76,7 +79,7 @@ export const Countdown: React.FC = () => {
             Buổi Lễ Đang Diễn Ra!
           </h3>
           <p className="text-[#0369a1] max-w-lg mx-auto text-base">
-            Chào mừng Anh/Chị/Bạn đến với ngày hội sinh nhật của {eventConfig.club.shortName}. Chúc Anh/Chị/Bạn có những phút giây thật trọn vẹn và đáng nhớ!
+            {activeMessage}
           </p>
         </div>
       ) : (
@@ -98,10 +101,10 @@ export const Countdown: React.FC = () => {
               CHÍNH THỨC BẮT ĐẦU LÚC
             </span>
             <div className="text-4xl sm:text-5xl font-bold text-[#7dd3fc] font-display tabular-nums tracking-wider drop-shadow-[0_0_24px_rgba(125,211,252,0.45)]">
-              {eventConfig.event.startTime}
+              {event.startTime}
             </div>
             <p className="text-xs text-[#e0f2fe]/90 mt-2.5 font-medium">
-              Đón khách & chụp ảnh lưu niệm từ 17:30 • Rất mong Anh/Chị/Bạn có mặt đúng giờ
+              {countdown.bannerNote}
             </p>
           </div>
 
@@ -111,7 +114,7 @@ export const Countdown: React.FC = () => {
               CÙNG ĐẾM NGƯỢC ĐẾN GIỜ BẮT ĐẦU
             </span>
             <p className="text-slate-500 text-xs mt-1">
-              Tính theo múi giờ Việt Nam • {eventConfig.event.dateDisplay}
+              Tính theo múi giờ Việt Nam • {event.dateDisplay}
             </p>
           </div>
 
@@ -138,12 +141,12 @@ export const Countdown: React.FC = () => {
           <div className="mt-8 pt-6 border-t border-[#0284c7]/12 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-[#0369a1] font-medium">
             <span className="flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-[#0284c7]" />
-              {eventConfig.event.timeDisplay}
+              {event.timeDisplay}
             </span>
             <span className="text-[#7dd3fc] hidden sm:inline">•</span>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-[#0284c7]" />
-              {eventConfig.event.dateDisplay}
+              {event.dateDisplay}
             </span>
           </div>
         </div>

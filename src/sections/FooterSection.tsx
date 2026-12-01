@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { Heart, ArrowUp, Phone, Mail } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { Heart, ArrowUp, Phone, Mail, UserCheck } from 'lucide-react';
+import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export const FooterSection: React.FC = () => {
-  const { thanks, club, rsvp } = eventConfig;
+  const { config } = useInvitation();
+  const { thanks, club, rsvp } = config;
   const footerRef = useRef<HTMLElement>(null);
   const firedRef = useRef(false);
 
@@ -90,6 +91,20 @@ export const FooterSection: React.FC = () => {
             <p className="text-[11px] text-[#7dd3fc]/80 italic mt-1">
               Khẩu hiệu: “{club.slogan}”
             </p>
+          )}
+
+          {/* Designated Reception Contact (for Teacher Invitation) */}
+          {rsvp.contactPerson && (
+            <div className="mt-5 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-xs sm:text-sm text-[#e0f2fe] inline-flex flex-wrap items-center justify-center gap-2">
+              <UserCheck className="w-4 h-4 text-[#f5c542] flex-shrink-0" />
+              <span className="text-[#bae6fd]">
+                {thanks.receptionTitle ?? 'Đầu mối đón tiếp'}:
+              </span>
+              <strong className="text-white font-display">
+                {rsvp.contactPerson}
+                {rsvp.contactRole ? ` (${rsvp.contactRole})` : ''}
+              </strong>
+            </div>
           )}
 
           {/* Contact Info Links */}

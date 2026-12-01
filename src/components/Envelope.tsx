@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Mail, Sparkles, PartyPopper } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 
 interface EnvelopeProps {
   onOpen: () => void;
@@ -9,7 +9,8 @@ interface EnvelopeProps {
 
 export const Envelope: React.FC<EnvelopeProps> = ({ onOpen }) => {
   const [isOpenAnimation, setIsOpenAnimation] = useState(false);
-  const { club, event } = eventConfig;
+  const { config, guestName } = useInvitation();
+  const { club, event, envelope } = config;
   const sealEditionLabel = event.editionLine2.match(/\d+\s*năm/i)?.[0]?.toLowerCase() ?? '18 năm';
 
   const handleOpenClick = () => {
@@ -81,7 +82,7 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onOpen }) => {
         <div className="text-center mb-6 animate-fade-in">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-white/15 border border-white/30 text-[#e0f7ff] mb-3 shadow-lg font-display backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-[#f5c542]" />
-            THIỆP MỜI ĐIỆN TỬ CHÍNH THỨC
+            {envelope.badge}
           </div>
           <p className="text-[11px] sm:text-xs font-medium tracking-wider text-[#bae6fd]/90 uppercase">
             {club.university}
@@ -120,11 +121,22 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onOpen }) => {
 
             <div className="text-center my-auto px-1">
               <p className="font-script text-2xl sm:text-4xl text-[#0c4a6e] font-bold leading-snug">
-                Trân Trọng Kính Mời!
+                {envelope.cardHeadline}
               </p>
-              <p className="text-xs text-[#0369a1] mt-1 font-medium">
-                Kính mời Anh/Chị/Bạn tham dự tiệc sinh nhật CLB
-              </p>
+              {guestName ? (
+                <div className="mt-1.5">
+                  <p className="text-[11px] text-[#0284c7] font-semibold uppercase tracking-wider font-display">
+                    {envelope.personalizedPrefix}
+                  </p>
+                  <p className="text-sm sm:text-base font-bold text-[#0c4a6e] font-display leading-snug">
+                    {guestName}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-xs text-[#0369a1] mt-1 font-medium">
+                  {envelope.cardSubtitle}
+                </p>
+              )}
             </div>
 
             <div className="w-12 h-1 bg-gradient-to-r from-[#88cef4] to-[#0284c7] rounded-full mx-auto"></div>
@@ -173,9 +185,9 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onOpen }) => {
             <Sparkles className="w-5 h-5 text-[#f5c542] transition-transform group-hover:scale-125" />
           </button>
 
-          <p className="text-xs text-[#bae6fd]/90 mt-3.5 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#88cef4] animate-ping"></span>
-            Nhấn mở thiệp để bật âm thanh và xem toàn bộ lời mời
+          <p className="text-xs text-[#bae6fd]/90 mt-3.5 flex items-center gap-1.5 text-center">
+            <span className="w-2 h-2 rounded-full bg-[#88cef4] animate-ping flex-shrink-0"></span>
+            {envelope.hintText}
           </p>
         </div>
       </div>

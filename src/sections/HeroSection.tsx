@@ -1,7 +1,7 @@
 import React from 'react';
 import { Envelope } from '../components/Envelope';
 import { Sparkles, Clock, MapPin, ChevronDown } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 
 interface HeroSectionProps {
   isOpened: boolean;
@@ -9,7 +9,8 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ isOpened, onOpen }) => {
-  const { club, event } = eventConfig;
+  const { config } = useInvitation();
+  const { club, event } = config;
 
   if (!isOpened) {
     return <Envelope onOpen={onOpen} />;

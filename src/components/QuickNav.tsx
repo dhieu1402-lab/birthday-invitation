@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, Calendar, Image, Heart, QrCode } from 'lucide-react';
+import { useInvitation } from '../context/useInvitation';
 
 interface QuickNavProps {
   isOpened: boolean;
 }
 
 export const QuickNav: React.FC<QuickNavProps> = ({ isOpened }) => {
+  const { config } = useInvitation();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -28,7 +30,9 @@ export const QuickNav: React.FC<QuickNavProps> = ({ isOpened }) => {
     { label: 'Lịch trình', href: '#event-info', icon: Calendar },
     { label: 'Kỷ niệm', href: '#memories', icon: Image },
     { label: 'Xác nhận', href: '#rsvp', icon: Heart },
-    { label: 'Gửi quà', href: '#gift', icon: QrCode },
+    ...(config.features.showGiftSection
+      ? [{ label: 'Gửi quà', href: '#gift', icon: QrCode }]
+      : []),
   ];
 
   return (

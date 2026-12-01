@@ -11,11 +11,12 @@ import {
   Sparkles,
   ExternalLink,
 } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from './RevealOnScroll';
 
 export const QRPayment: React.FC = () => {
-  const { bank } = eventConfig;
+  const { config } = useInvitation();
+  const { bank } = config;
   const [copiedField, setCopiedField] = useState<'account' | 'message' | null>(null);
   const [isQrZoomed, setIsQrZoomed] = useState(false);
 

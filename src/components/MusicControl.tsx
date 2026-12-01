@@ -1,22 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { birthdayAudioPlayer } from '../utils/audioPlayer';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 
 interface MusicControlProps {
   isOpened: boolean;
 }
 
 export const MusicControl: React.FC<MusicControlProps> = ({ isOpened }) => {
+  const { config } = useInvitation();
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   useEffect(() => {
     birthdayAudioPlayer.init(
-      eventConfig.music.audioUrl,
-      eventConfig.music.useWebAudioSynthesizerFallback
+      config.music.audioUrl,
+      config.music.useWebAudioSynthesizerFallback
     );
-  }, []);
+  }, [config.music.audioUrl, config.music.useWebAudioSynthesizerFallback]);
 
   useEffect(() => {
     if (isOpened && !hasInteracted) {

@@ -34,12 +34,41 @@ export interface BankConfig {
 export interface RsvpConfig {
   googleSheetWebhookUrl: string;
   googleFormDirectUrl?: string;
+  contactPerson?: string;
+  contactRole?: string;
   contactHotline: string;
   contactEmail?: string;
   facebookUrl?: string;
+  guestGroup: string;
+  attendancePrefix?: string;
+  title: string;
+  description: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  nameRequiredError: string;
+  phoneLabel: string;
+  phonePlaceholder: string;
+  attendanceLabels: {
+    yes: string;
+    no: string;
+    maybe: string;
+  };
+  guestCountLabel: string;
+  guestUnitLabel: string;
+  notePlaceholder: string;
+  submitButtonText: string;
+  thankYouPrefix: string;
+  successMessages: {
+    yes: string;
+    maybe: string;
+    no: string;
+  };
 }
 
 export interface EventConfig {
+  features: {
+    showGiftSection: boolean;
+  };
   club: {
     university: string;
     faculty: string;
@@ -50,27 +79,47 @@ export interface EventConfig {
     establishedYear: number;
     organizer: string;
   };
+  envelope: {
+    badge: string;
+    cardHeadline: string;
+    cardSubtitle: string;
+    personalizedPrefix: string;
+    hintText: string;
+  };
   event: {
     title: string;
     theme: string;
     editionLine1: string; // Dòng 1: VD "SINH NHẬT"
     editionLine2: string; // Dòng 2: VD "KỶ NIỆM 18 NĂM"
     dateDisplay: string;
+    dateSubtitle: string;
     startTime: string; // Giờ bắt đầu chính thức để nhắc khách mời
     timeDisplay: string;
+    arrivalReminder: string;
     targetDateTime: string; // Định dạng ISO: YYYY-MM-DDTHH:mm:ss+07:00
     venue: string;
+    venueSubtitle: string;
     address: string;
+    sectionSubtitle: string;
+    timelineSubtitle: string;
     googleMapsUrl: string;
     timeline: TimelineItem[];
   };
   invitation: {
     badge: string;
     headline: string;
+    personalizedLabel: string;
     body: string;
     subText: string;
     signatureTitle: string;
     signatureName: string;
+  };
+  countdown: {
+    activeMessage: string;
+    bannerNote: string;
+  };
+  memoriesSection: {
+    subtitle: string;
   };
   music: {
     audioUrl: string;
@@ -86,6 +135,7 @@ export interface EventConfig {
     title: string;
     message: string;
     subMessage: string;
+    receptionTitle?: string;
     copyrightYear: number;
   };
   theme: {
@@ -96,6 +146,10 @@ export interface EventConfig {
 }
 
 export const eventConfig: EventConfig = {
+  features: {
+    showGiftSection: true,
+  },
+
   club: {
     university: "TRƯỜNG ĐẠI HỌC XÂY DỰNG HÀ NỘI",
     faculty: "KHOA KINH TẾ VÀ QUẢN LÝ XÂY DỰNG",
@@ -107,17 +161,30 @@ export const eventConfig: EventConfig = {
     organizer: "Ban Chủ Nhiệm CLB Kỹ Sư Kinh Tế (CEM - EEC)",
   },
 
+  envelope: {
+    badge: "THIỆP MỜI ĐIỆN TỬ CHÍNH THỨC",
+    cardHeadline: "Trân Trọng Kính Mời!",
+    cardSubtitle: "Kính mời Anh/Chị/Bạn tham dự tiệc sinh nhật CLB",
+    personalizedPrefix: "Trân trọng kính mời:",
+    hintText: "Nhấn mở thiệp để bật âm thanh và xem toàn bộ lời mời",
+  },
+
   event: {
     title: "LỄ KỶ NIỆM SINH NHẬT CLB KỸ SƯ KINH TẾ",
     theme: "",
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateDisplay: "Thứ Bảy, 12/12/2026",
+    dateSubtitle: "Rất mong Anh/Chị/Bạn sắp xếp thời gian tham dự",
     startTime: "18:00",
     timeDisplay: "18:00 – 21:30 (Đón khách từ 17:30)",
+    arrivalReminder: "Đón khách & chụp ảnh lưu niệm từ 17:30",
     targetDateTime: "2026-12-12T18:00:00+07:00",
     venue: "Hội trường G3 – Trường Đại học Xây dựng Hà Nội",
+    venueSubtitle: "Không gian trang trọng, ấm cúng",
     address: "Số 55 Giải Phóng, Phường Đồng Tâm, Quận Hai Bà Trưng, TP. Hà Nội",
+    sectionSubtitle: "Những thông tin quan trọng để Anh/Chị/Bạn sẵn sàng tham dự đêm tiệc trọn vẹn nhất",
+    timelineSubtitle: "Các khung giờ chính của buổi lễ kỷ niệm sinh nhật CLB",
     googleMapsUrl: "https://maps.google.com/?q=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+X%C3%A2y+d%E1%BB%B1ng+H%C3%A0+N%E1%BB%99i+55+Gi%E1%BA%A3i+Ph%C3%B3ng",
     // Lịch trình dự kiến - cập nhật chi tiết theo kịch bản BTC
     timeline: [
@@ -147,10 +214,20 @@ export const eventConfig: EventConfig = {
   invitation: {
     badge: "THIỆP MỜI THAM DỰ",
     headline: "TRÂN TRỌNG KÍNH MỜI",
+    personalizedLabel: "Kính gửi:",
     body: "EEC trân trọng kính mời Anh/Chị/Bạn đến tham dự buổi tiệc sinh nhật của CLB Kỹ sư Kinh tế (CEM - EEC). Hãy cùng nhau nhìn lại hành trình đã qua, gặp gỡ những mối nhân duyên tuyệt vời và tạo nên những kỷ niệm thật đáng nhớ!",
     subText: "Sự hiện diện của Anh/Chị/Bạn là niềm vinh hạnh to lớn và là món quà ý nghĩa nhất đối với đại gia đình CEM - EEC.",
     signatureTitle: "Thay mặt Ban Tổ Chức",
     signatureName: "Ban Chủ Nhiệm CEM - EEC",
+  },
+
+  countdown: {
+    activeMessage: "Chào mừng Anh/Chị/Bạn đến với ngày hội sinh nhật của {shortName}. Chúc Anh/Chị/Bạn có những phút giây thật trọn vẹn và đáng nhớ!",
+    bannerNote: "Đón khách & chụp ảnh lưu niệm từ 17:30 • Rất mong Anh/Chị/Bạn có mặt đúng giờ",
+  },
+
+  memoriesSection: {
+    subtitle: "Những dấu mốc thanh xuân, nụ cười rạng rỡ và tình cảm gắn bó qua các thế hệ thành viên {shortName}",
   },
 
   music: {
@@ -225,6 +302,30 @@ export const eventConfig: EventConfig = {
     contactHotline: "0329169499",
     contactEmail: "clbkysukinhte@gmail.com",
     facebookUrl: "https://www.facebook.com/cem.eec?locale=vi_VN",
+    guestGroup: "Khách mời / Thành viên",
+    attendancePrefix: "",
+    title: "Xác nhận tham dự",
+    description: "Hội trường có giới hạn chỗ ngồi, Anh/Chị/Bạn nhắn giúp CLB một dòng để BTC giữ đúng chỗ nhé.",
+    nameLabel: "Tên của Anh/Chị/Bạn",
+    namePlaceholder: "Nhập họ tên (VD: Nguyễn Văn An)",
+    nameRequiredError: "Vui lòng nhập tên của Anh/Chị/Bạn.",
+    phoneLabel: "Số điện thoại liên hệ",
+    phonePlaceholder: "Nhập SĐT hoặc Zalo để BTC liên hệ đón tiếp",
+    attendanceLabels: {
+      yes: "Tham dự",
+      no: "Không tham dự",
+      maybe: "Chưa chắc",
+    },
+    guestCountLabel: "Số người tham dự",
+    guestUnitLabel: "người",
+    notePlaceholder: "Lời nhắn hoặc lời chúc gửi CLB (không bắt buộc)",
+    submitButtonText: "Gửi xác nhận",
+    thankYouPrefix: "Cảm ơn",
+    successMessages: {
+      yes: "CLB đã ghi nhận {count} người tham dự. Hẹn gặp Anh/Chị/Bạn tại buổi tiệc sinh nhật {shortName}!",
+      maybe: "CLB đã ghi nhận phản hồi của Anh/Chị/Bạn ({label} • {count} người). Rất mong sẽ được đón tiếp Anh/Chị/Bạn tại buổi lễ!",
+      no: "Rất tiếc vì Anh/Chị/Bạn chưa thể sắp xếp tham dự lần này. Cảm ơn tình cảm dành cho {shortName}!",
+    },
   },
 
   bank: {

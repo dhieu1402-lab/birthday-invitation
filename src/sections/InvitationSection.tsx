@@ -1,10 +1,11 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export const InvitationSection: React.FC = () => {
-  const { club, event, invitation } = eventConfig;
+  const { config, guestName } = useInvitation();
+  const { club, event, invitation } = config;
 
   return (
     <section id="invitation" className="relative w-full py-10 sm:py-14 px-4 overflow-hidden">
@@ -57,9 +58,20 @@ export const InvitationSection: React.FC = () => {
           </h4>
 
           {/* Pure Vietnamese Headline */}
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#0c4a6e] tracking-tight font-display mb-6">
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#0c4a6e] tracking-tight font-display mb-4">
             {invitation.headline}
           </h2>
+
+          {guestName && (
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2 rounded-2xl bg-[#f0f9ff] border border-[#7dd3fc] text-[#0c4a6e] mb-5 shadow-sm">
+              <span className="text-xs sm:text-sm font-semibold text-[#0284c7] uppercase tracking-wider font-display">
+                {invitation.personalizedLabel}
+              </span>
+              <span className="text-base sm:text-lg font-bold text-[#0c4a6e] font-display">
+                {guestName}
+              </span>
+            </div>
+          )}
 
           <div className="w-24 h-1 bg-gradient-to-r from-[#88cef4] via-[#0284c7] to-[#88cef4] rounded-full mx-auto mb-7"></div>
 

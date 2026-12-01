@@ -10,11 +10,23 @@ import { FooterSection } from './sections/FooterSection';
 import { MusicControl } from './components/MusicControl';
 import { QuickNav } from './components/QuickNav';
 import { SectionDivider } from './components/SectionDivider';
+import { InvitationProvider } from './context/InvitationContext';
+import { useInvitation, type InvitationAudience } from './context/useInvitation';
 
-export const App: React.FC = () => {
+interface AppProps {
+  audience?: InvitationAudience;
+}
+
+const AppContent: React.FC = () => {
+  const { config, guestName } = useInvitation();
   const [isOpened, setIsOpened] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!guestName) return;
+    document.title = `Kính mời ${guestName} | ${config.event.title} (${config.club.shortName})`;
+  }, [guestName, config.event.title, config.club.shortName]);
 
   const handleOpenInvitation = () => {
     setIsOpened(true);
@@ -118,16 +130,27 @@ export const App: React.FC = () => {
           {/* Section 6: Xác nhận tham dự */}
           <RSVPSection />
 
-          <SectionDivider />
-
-          {/* Section 7: Gửi quà & QR Chuyển khoản */}
-          <PaymentSection />
+          {/* Section 7: Gửi quà & QR Chuyển khoản (ẩn ở bản mời Quý Thầy/Cô) */}
+          {config.features.showGiftSection && (
+            <>
+              <SectionDivider />
+              <PaymentSection />
+            </>
+          )}
 
           {/* Section 8: Lời cảm ơn & Chân trang */}
           <FooterSection />
         </main>
       )}
     </div>
+  );
+};
+
+export const App: React.FC<AppProps> = ({ audience = 'default' }) => {
+  return (
+    <InvitationProvider audience={audience}>
+      <AppContent />
+    </InvitationProvider>
   );
 };
 

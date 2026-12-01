@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
 type AttendanceStatus = 'yes' | 'no' | 'maybe';
 
 export const RSVPSection: React.FC = () => {
-  const { rsvp, club } = eventConfig;
+  const { config, guestName } = useInvitation();
+  const { rsvp, club } = config;
 
-  const [fullName, setFullName] = useState('');
+  const [fullName, setFullName] = useState(guestName ?? '');
   const [phone, setPhone] = useState('');
   const [attendance, setAttendance] = useState<AttendanceStatus>('yes');
   const [guestCount, setGuestCount] = useState<number>(1);
@@ -18,11 +19,14 @@ export const RSVPSection: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const attendanceLabelMap: Record<AttendanceStatus, string> = {
-    yes: 'Tham dự',
-    no: 'Không tham dự',
-    maybe: 'Chưa chắc',
-  };
+  const attendanceLabelMap: Record<AttendanceStatus, string> = rsvp.attendanceLabels;
+
+  const formatTemplate = (template: string) =>
+    template
+      .replaceAll('{count}', String(guestCount))
+      .replaceAll('{unit}', rsvp.guestUnitLabel)
+      .replaceAll('{label}', attendanceLabelMap[attendance])
+      .replaceAll('{shortName}', club.shortName);
 
   const handleGuestCountChange = (value: string) => {
     const parsed = parseInt(value, 10);
@@ -38,7 +42,7 @@ export const RSVPSection: React.FC = () => {
     setErrorMessage('');
 
     if (!fullName.trim()) {
-      setErrorMessage('Vui lòng nhập tên của Anh/Chị/Bạn.');
+      setErrorMessage(rsvp.nameRequiredError);
       return;
     }
 
@@ -48,7 +52,8 @@ export const RSVPSection: React.FC = () => {
       fullName: fullName.trim(),
       phone: phone.trim(),
       attendance,
-      attendanceText: attendanceLabelMap[attendance],
+      attendanceText: `${rsvp.attendancePrefix ?? ''}${attendanceLabelMap[attendance]}`,
+      guestGroup: rsvp.guestGroup,
       guestCount: attendance === 'no' ? 0 : guestCount,
       message: note.trim(),
       submittedAt: new Date().toISOString(),
@@ -120,25 +125,11 @@ export const RSVPSection: React.FC = () => {
               </div>
 
               <h3 className="text-2xl font-bold text-[#0c4a6e] mb-2 font-display">
-                Cảm ơn {fullName}!
+                {rsvp.thankYouPrefix} {fullName}!
               </h3>
 
               <p className="text-[#0369a1] text-sm sm:text-base max-w-sm mx-auto mb-4 leading-relaxed">
-                {attendance === 'yes' && (
-                  <>
-                    CLB đã ghi nhận <strong className="text-[#0c4a6e]">{guestCount} người</strong> tham dự. Hẹn gặp Anh/Chị/Bạn tại buổi tiệc sinh nhật <strong className="text-[#0c4a6e]">{club.shortName}</strong>!
-                  </>
-                )}
-                {attendance === 'maybe' && (
-                  <>
-                    CLB đã ghi nhận phản hồi của Anh/Chị/Bạn (<strong className="text-[#0c4a6e]">Chưa chắc • {guestCount} người</strong>). Rất mong sẽ được đón tiếp Anh/Chị/Bạn tại buổi lễ!
-                  </>
-                )}
-                {attendance === 'no' && (
-                  <>
-                    Rất tiếc vì Anh/Chị/Bạn chưa thể sắp xếp tham dự lần này. Cảm ơn tình cảm dành cho <strong className="text-[#0c4a6e]">{club.shortName}</strong>!
-                  </>
-                )}
+                {formatTemplate(rsvp.successMessages[attendance])}
               </p>
 
               <div className="p-3 rounded-xl bg-[#f0f9ff] border border-[#0284c7]/15 text-xs text-emerald-700 font-medium max-w-sm mx-auto mb-5">
@@ -157,24 +148,24 @@ export const RSVPSection: React.FC = () => {
               {/* Header inside card */}
               <div className="text-center pt-1">
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#0c4a6e] tracking-tight font-display">
-                  Xác nhận tham dự
+                  {rsvp.title}
                 </h2>
                 <p className="text-[#0369a1] text-sm sm:text-base mt-2.5 leading-relaxed max-w-sm mx-auto">
-                  Hội trường có giới hạn chỗ ngồi, Anh/Chị/Bạn nhắn giúp CLB một dòng để BTC giữ đúng chỗ nhé.
+                  {rsvp.description}
                 </p>
               </div>
 
-              {/* Tên của Anh/Chị/Bạn */}
+              {/* Tên khách mời */}
               <div>
                 <label className="block text-xs sm:text-sm font-bold text-[#0c4a6e] font-display mb-2">
-                  Tên của Anh/Chị/Bạn
+                  {rsvp.nameLabel}
                 </label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Nhập họ tên (VD: Nguyễn Văn An)"
+                  placeholder={rsvp.namePlaceholder}
                   className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0284c7]/18 text-[#0c4a6e] placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#88cef4]/50 text-sm transition-all"
                 />
               </div>
@@ -182,13 +173,13 @@ export const RSVPSection: React.FC = () => {
               {/* Số điện thoại liên hệ (nằm ngay dưới Tên) */}
               <div>
                 <label className="block text-xs sm:text-sm font-bold text-[#0c4a6e] font-display mb-2">
-                  Số điện thoại liên hệ <span className="text-slate-400 text-xs font-normal font-body">(Không bắt buộc)</span>
+                  {rsvp.phoneLabel} <span className="text-slate-400 text-xs font-normal font-body">(Không bắt buộc)</span>
                 </label>
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Nhập SĐT hoặc Zalo để BTC liên hệ đón tiếp"
+                  placeholder={rsvp.phonePlaceholder}
                   className="w-full px-4 py-3 rounded-2xl bg-white border border-[#0284c7]/18 text-[#0c4a6e] placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#88cef4]/50 text-sm transition-all"
                 />
               </div>
@@ -197,9 +188,9 @@ export const RSVPSection: React.FC = () => {
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                 {(
                   [
-                    { key: 'yes', label: 'Tham dự' },
-                    { key: 'no', label: 'Không tham dự' },
-                    { key: 'maybe', label: 'Chưa chắc' },
+                    { key: 'yes', label: rsvp.attendanceLabels.yes },
+                    { key: 'no', label: rsvp.attendanceLabels.no },
+                    { key: 'maybe', label: rsvp.attendanceLabels.maybe },
                   ] as { key: AttendanceStatus; label: string }[]
                 ).map((opt) => {
                   const isActive = attendance === opt.key;
@@ -227,7 +218,7 @@ export const RSVPSection: React.FC = () => {
                     htmlFor="rsvp-guest-count"
                     className="text-xs sm:text-sm font-bold text-[#0c4a6e] font-display"
                   >
-                    Số người tham dự
+                    {rsvp.guestCountLabel}
                   </label>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -265,7 +256,7 @@ export const RSVPSection: React.FC = () => {
                   type="text"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="Lời nhắn hoặc lời chúc gửi CLB (không bắt buộc)"
+                  placeholder={rsvp.notePlaceholder}
                   className="w-full px-4 py-2.5 rounded-2xl bg-[#f8fcff] border border-[#0284c7]/15 text-[#0c4a6e] placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#88cef4]/40 text-xs sm:text-sm transition-all"
                 />
               </div>
@@ -284,7 +275,7 @@ export const RSVPSection: React.FC = () => {
                 disabled={isSubmitting}
                 className="w-full py-3.5 rounded-full font-bold text-sm sm:text-base text-white font-display bg-gradient-to-r from-[#88cef4] via-[#67b7e6] to-[#74a3cb] hover:from-[#5ec0f2] hover:to-[#4f92c9] shadow-lg shadow-[#0284c7]/20 hover:shadow-[#0284c7]/35 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50"
               >
-                {isSubmitting ? 'Đang gửi xác nhận...' : 'Gửi xác nhận'}
+                {isSubmitting ? 'Đang gửi xác nhận...' : rsvp.submitButtonText}
               </button>
             </form>
           )}

@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, ZoomIn, Heart } from 'lucide-react';
-import { eventConfig } from '../config/eventConfig';
+import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from './RevealOnScroll';
 
 export const ImageGallery: React.FC = () => {
+  const { config } = useInvitation();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
-  const memories = eventConfig.memories;
+  const memories = config.memories;
 
   const handleOpenModal = (index: number) => {
     setSelectedImageIndex(index);
@@ -56,7 +57,7 @@ export const ImageGallery: React.FC = () => {
         </h2>
         <div className="w-20 h-1 bg-gradient-to-r from-[#88cef4] via-[#0284c7] to-[#1f6fac] mx-auto mt-4 rounded-full"></div>
         <p className="text-[#0369a1] text-sm sm:text-base max-w-xl mx-auto mt-3">
-          Những dấu mốc thanh xuân, nụ cười rạng rỡ và tình cảm gắn bó qua các thế hệ thành viên {eventConfig.club.shortName}
+          {config.memoriesSection.subtitle.replace('{shortName}', config.club.shortName)}
         </p>
       </RevealOnScroll>
 

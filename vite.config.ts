@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -14,5 +15,11 @@ export default defineConfig({
   build: {
     // Hạ CSS target để LightningCSS tự chuyển oklch/color-mix sang rgb/rgba cho Safari/WebView cũ
     cssTarget: ['chrome87', 'safari13.1', 'ios13'],
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        teacher: resolve(import.meta.dirname, 'thay-co.html'),
+      },
+    },
   },
 })
