@@ -233,7 +233,7 @@ export const eventConfig: EventConfig = {
     accountName: "DO THANH PHUONG",
     accountNumber: "0329169499",
     defaultAmount: "",
-    transferMessage: "CHUC MUNG SINH NHAT EEC",
+    transferMessage: "HO VA TEN - CHUC MUNG SINH NHAT EEC",
     qrImage: "./qr/qr-chuyenkhoan.jpg",
     bankingAppUrl: "",
   },

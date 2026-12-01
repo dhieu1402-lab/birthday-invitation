@@ -128,7 +128,7 @@ event: {
     accountName: "DO THANH PHUONG",
     accountNumber: "0329169499",
     defaultAmount: "", // Số tiền mặc định (hoặc để trống)
-    transferMessage: "CHUC MUNG SINH NHAT EEC",
+    transferMessage: "HO VA TEN - CHUC MUNG SINH NHAT EEC",
     qrImage: "./qr/qr-chuyenkhoan.jpg",
   }
   ```
