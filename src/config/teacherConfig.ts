@@ -15,21 +15,21 @@ export const teacherEventConfig: EventConfig = {
   envelope: {
     badge: "THIỆP MỜI TRÂN TRỌNG",
     cardHeadline: "Trân Trọng Kính Mời",
-    cardSubtitle: "Kính mời {guest} tham dự Lễ Kỷ Niệm 18 Năm CLB",
+    cardSubtitle: "Kính mời {guest} tham dự Sinh nhật Kỷ niệm 18 năm CLB",
     personalizedPrefix: "Trân trọng kính mời:",
     hintText: "Kính mời {pronoun} nhấn mở thiệp để xem toàn bộ nội dung lời mời",
   },
 
   event: {
     ...eventConfig.event,
-    title: "LỄ KỶ NIỆM 18 NĂM THÀNH LẬP CLB KỸ SƯ KINH TẾ",
-    editionLine1: "LỄ KỶ NIỆM",
-    editionLine2: "18 NĂM THÀNH LẬP CLB",
+    title: "LỄ KỶ NIỆM SINH NHẬT CLB KỸ SƯ KINH TẾ",
+    editionLine1: "SINH NHẬT",
+    editionLine2: "KỶ NIỆM 18 NĂM",
     dateSubtitle: "Kính mong {pronoun} sắp xếp thời gian quý báu tới tham dự",
     arrivalReminder: "Đón tiếp Quý Thầy/Cô & đại biểu từ 17:30",
     venueSubtitle: "Không gian trang trọng, ấm cúng cùng các thế hệ sinh viên",
     sectionSubtitle: "Thông tin chi tiết để {pronoun} thuận tiện sắp xếp thời gian tham dự buổi lễ",
-    timelineSubtitle: "Các nội dung chính trong buổi Lễ Kỷ niệm 18 năm thành lập CLB",
+    timelineSubtitle: "Các nội dung chính trong buổi Lễ Kỷ niệm Sinh nhật 18 năm CLB",
     timeline: [
       {
         time: "17:30 – 18:00",
@@ -62,7 +62,7 @@ export const teacherEventConfig: EventConfig = {
     badge: "THIỆP MỜI QUÝ THẦY/CÔ",
     headline: "TRÂN TRỌNG KÍNH MỜI",
     personalizedLabel: "Kính gửi:",
-    body: "Nhân dịp kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự buổi Lễ Kỷ Niệm của CLB. Đây là dịp để các thế hệ sinh viên chúng em được bày tỏ lòng tri ân sâu sắc tới {pronoun} đã luôn tận tâm dìu dắt, đồng hành và tạo điều kiện cho CLB phát triển trong suốt chặng đường vừa qua.",
+    body: "Nhân dịp sinh nhật kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự buổi Lễ Kỷ Niệm của CLB. Đây là dịp để các thế hệ sinh viên chúng em được bày tỏ lòng tri ân sâu sắc tới {pronoun} đã luôn tận tâm dìu dắt, đồng hành và tạo điều kiện cho CLB phát triển trong suốt chặng đường vừa qua.",
     subText: "Sự hiện diện của {pronoun} là niềm vinh dự to lớn và là nguồn động viên tinh thần quý báu đối với tập thể Ban Chủ Nhiệm cùng toàn thể thành viên CLB Kỹ sư Kinh tế.",
     signatureTitle: "Thay mặt Ban Tổ Chức",
     signatureName: "Ban Chủ Nhiệm CEM - EEC",
@@ -70,7 +70,7 @@ export const teacherEventConfig: EventConfig = {
 
   countdown: {
     activeMessage:
-      "Nhiệt liệt chào mừng {guest} đến tham dự Lễ Kỷ niệm 18 năm thành lập {shortName}. Kính chúc {pronoun} có những khoảnh khắc thật ấm áp và đáng nhớ!",
+      "Nhiệt liệt chào mừng {guest} đến tham dự Lễ Kỷ niệm Sinh nhật 18 năm CLB {shortName}. Kính chúc {pronoun} có những khoảnh khắc thật ấm áp và đáng nhớ!",
     bannerNote:
       "Đón tiếp Quý Thầy/Cô từ 17:30 • Sự hiện diện của {pronoun} là niềm vinh hạnh của CLB",
   },
