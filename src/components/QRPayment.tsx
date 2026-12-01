@@ -173,19 +173,19 @@ export const QRPayment: React.FC = () => {
             </div>
 
             {/* Transfer Message with Copy Button */}
-            <div className="p-3.5 rounded-xl bg-[#f0f9ff] border border-[#0284c7]/15 flex items-center justify-between gap-2">
-              <div className="overflow-hidden">
+            <div className="p-3.5 rounded-xl bg-[#f0f9ff] border border-[#0284c7]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="min-w-0">
                 <span className="text-xs uppercase tracking-wider text-[#0369a1] block mb-1 font-bold font-display">
                   Nội Dung Chuyển Khoản
                 </span>
-                <p className="text-sm sm:text-base font-bold text-[#0c4a6e] tracking-wide break-all">
+                <p className="text-xs sm:text-[13px] font-bold text-[#0c4a6e] tracking-normal break-words">
                   {bank.transferMessage}
                 </p>
               </div>
 
               <button
                 onClick={() => handleCopy(bank.transferMessage, 'message')}
-                className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold font-display transition-all duration-300 border cursor-pointer ${
+                className={`self-start sm:self-auto flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold font-display transition-all duration-300 border cursor-pointer ${
                   copiedField === 'message'
                     ? 'bg-emerald-600 text-white border-emerald-600'
                     : 'bg-white hover:bg-[#e0f2fe] text-[#0284c7] border-[#0284c7]/25'
