@@ -111,7 +111,7 @@ export const RSVPSection: React.FC = () => {
 
   return (
     <section id="rsvp" className="relative w-full py-8 sm:py-12 px-4">
-      <RevealOnScroll variant="scale" className="max-w-lg mx-auto">
+      <RevealOnScroll variant="scale" className="max-w-xl mx-auto">
         {/* Clean Paper Card matching reference */}
         <div className="relative bg-white rounded-3xl p-7 sm:p-10 border border-[#0284c7]/15 shadow-[12px_12px_0_rgba(136,206,244,0.35),0_16px_40px_rgba(3,52,105,0.08)] overflow-hidden">
           {/* Minimal 2 corner accents: Top-Left & Bottom-Right */}
@@ -185,7 +185,7 @@ export const RSVPSection: React.FC = () => {
               </div>
 
               {/* 3 Trạng thái tham dự */}
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {(
                   [
                     { key: 'yes', label: rsvp.attendanceLabels.yes },
@@ -199,7 +199,7 @@ export const RSVPSection: React.FC = () => {
                       key={opt.key}
                       type="button"
                       onClick={() => setAttendance(opt.key)}
-                      className={`py-3 px-2 rounded-2xl border text-xs sm:text-sm font-bold font-display transition-all cursor-pointer ${
+                      className={`flex items-center justify-center whitespace-nowrap py-3.5 px-1.5 sm:px-3 rounded-2xl border text-[11.5px] sm:text-[15px] leading-none font-bold font-display transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#e8f5fd] border-[#7dd3fc] text-[#0c4a6e] shadow-sm'
                           : 'bg-white border-[#0284c7]/15 text-[#0c4a6e]/80 hover:border-[#7dd3fc] hover:bg-[#f8fcff]'
@@ -236,7 +236,7 @@ export const RSVPSection: React.FC = () => {
                       max={20}
                       value={guestCount}
                       onChange={(e) => handleGuestCountChange(e.target.value)}
-                      className="w-16 h-10 text-center rounded-2xl bg-white border border-[#0284c7]/18 text-[#0c4a6e] font-bold text-sm focus:outline-none focus:border-[#0284c7] tabular-nums"
+                      className="w-16 h-10 text-center rounded-2xl bg-white border border-[#0284c7]/18 text-[#0c4a6e] font-bold text-sm focus:outline-none focus:border-[#0284c7] tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
                       type="button"

@@ -95,9 +95,9 @@ export const teacherEventConfig: EventConfig = {
     phoneLabel: "Số điện thoại liên hệ",
     phonePlaceholder: "Nhập SĐT hoặc Zalo để BTC tiện liên hệ đón tiếp",
     attendanceLabels: {
-      yes: "Trân trọng tham dự",
-      no: "Xin phép vắng mặt",
-      maybe: "Sẽ phản hồi sau",
+      yes: "Sẽ tham dự",
+      no: "Không tham dự",
+      maybe: "Phản hồi sau",
     },
     guestCountLabel: "Số lượng tham dự",
     guestUnitLabel: "đại biểu",
