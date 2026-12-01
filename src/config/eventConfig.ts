@@ -34,6 +34,7 @@ export interface BankConfig {
 export interface RsvpConfig {
   googleSheetWebhookUrl: string;
   googleFormDirectUrl?: string;
+  contactTitle?: string;
   contactPerson?: string;
   contactRole?: string;
   contactHotline: string;
@@ -164,7 +165,7 @@ export const eventConfig: EventConfig = {
   envelope: {
     badge: "THIỆP MỜI ĐIỆN TỬ CHÍNH THỨC",
     cardHeadline: "Trân Trọng Kính Mời!",
-    cardSubtitle: "Kính mời Anh/Chị/Bạn tham dự tiệc sinh nhật CLB",
+    cardSubtitle: "Kính mời {guest} tham dự tiệc sinh nhật CLB",
     personalizedPrefix: "Trân trọng kính mời:",
     hintText: "Nhấn mở thiệp để bật âm thanh và xem toàn bộ lời mời",
   },
@@ -175,7 +176,7 @@ export const eventConfig: EventConfig = {
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateDisplay: "Thứ Bảy, 12/12/2026",
-    dateSubtitle: "Rất mong Anh/Chị/Bạn sắp xếp thời gian tham dự",
+    dateSubtitle: "Rất mong {pronoun} sắp xếp thời gian tham dự",
     startTime: "18:00",
     timeDisplay: "18:00 – 21:30 (Đón khách từ 17:30)",
     arrivalReminder: "Đón khách & chụp ảnh lưu niệm từ 17:30",
@@ -183,7 +184,7 @@ export const eventConfig: EventConfig = {
     venue: "Hội trường G3 – Trường Đại học Xây dựng Hà Nội",
     venueSubtitle: "Không gian trang trọng, ấm cúng",
     address: "Số 55 Giải Phóng, Phường Đồng Tâm, Quận Hai Bà Trưng, TP. Hà Nội",
-    sectionSubtitle: "Những thông tin quan trọng để Anh/Chị/Bạn sẵn sàng tham dự đêm tiệc trọn vẹn nhất",
+    sectionSubtitle: "Những thông tin quan trọng để {pronoun} sẵn sàng tham dự đêm tiệc trọn vẹn nhất",
     timelineSubtitle: "Các khung giờ chính của buổi lễ kỷ niệm sinh nhật CLB",
     googleMapsUrl: "https://maps.google.com/?q=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+X%C3%A2y+d%E1%BB%B1ng+H%C3%A0+N%E1%BB%99i+55+Gi%E1%BA%A3i+Ph%C3%B3ng",
     // Lịch trình dự kiến - cập nhật chi tiết theo kịch bản BTC
@@ -215,15 +216,15 @@ export const eventConfig: EventConfig = {
     badge: "THIỆP MỜI THAM DỰ",
     headline: "TRÂN TRỌNG KÍNH MỜI",
     personalizedLabel: "Kính gửi:",
-    body: "EEC trân trọng kính mời Anh/Chị/Bạn đến tham dự buổi tiệc sinh nhật của CLB Kỹ sư Kinh tế (CEM - EEC). Hãy cùng nhau nhìn lại hành trình đã qua, gặp gỡ những mối nhân duyên tuyệt vời và tạo nên những kỷ niệm thật đáng nhớ!",
-    subText: "Sự hiện diện của Anh/Chị/Bạn là niềm vinh hạnh to lớn và là món quà ý nghĩa nhất đối với đại gia đình CEM - EEC.",
+    body: "EEC trân trọng kính mời {guest} đến tham dự buổi tiệc sinh nhật của CLB Kỹ sư Kinh tế (CEM - EEC). Hãy cùng nhau nhìn lại hành trình đã qua, gặp gỡ những mối nhân duyên tuyệt vời và tạo nên những kỷ niệm thật đáng nhớ!",
+    subText: "Sự hiện diện của {pronoun} là niềm vinh hạnh to lớn và là món quà ý nghĩa nhất đối với đại gia đình CEM - EEC.",
     signatureTitle: "Thay mặt Ban Tổ Chức",
     signatureName: "Ban Chủ Nhiệm CEM - EEC",
   },
 
   countdown: {
-    activeMessage: "Chào mừng Anh/Chị/Bạn đến với ngày hội sinh nhật của {shortName}. Chúc Anh/Chị/Bạn có những phút giây thật trọn vẹn và đáng nhớ!",
-    bannerNote: "Đón khách & chụp ảnh lưu niệm từ 17:30 • Rất mong Anh/Chị/Bạn có mặt đúng giờ",
+    activeMessage: "Chào mừng {guest} đến với ngày hội sinh nhật của {shortName}. Chúc {pronoun} có những phút giây thật trọn vẹn và đáng nhớ!",
+    bannerNote: "Đón khách & chụp ảnh lưu niệm từ 17:30 • Rất mong {pronoun} có mặt đúng giờ",
   },
 
   memoriesSection: {
@@ -305,10 +306,10 @@ export const eventConfig: EventConfig = {
     guestGroup: "Khách mời / Thành viên",
     attendancePrefix: "",
     title: "Xác nhận tham dự",
-    description: "Hội trường có giới hạn chỗ ngồi, Anh/Chị/Bạn nhắn giúp CLB một dòng để BTC giữ đúng chỗ nhé.",
+    description: "Hội trường có giới hạn chỗ ngồi, {pronoun} nhắn giúp CLB một dòng để BTC giữ đúng chỗ nhé.",
     nameLabel: "Tên của Anh/Chị/Bạn",
     namePlaceholder: "Nhập họ tên (VD: Nguyễn Văn An)",
-    nameRequiredError: "Vui lòng nhập tên của Anh/Chị/Bạn.",
+    nameRequiredError: "Vui lòng nhập tên của {pronoun}.",
     phoneLabel: "Số điện thoại liên hệ",
     phonePlaceholder: "Nhập SĐT hoặc Zalo để BTC liên hệ đón tiếp",
     attendanceLabels: {
@@ -322,9 +323,9 @@ export const eventConfig: EventConfig = {
     submitButtonText: "Gửi xác nhận",
     thankYouPrefix: "Cảm ơn",
     successMessages: {
-      yes: "CLB đã ghi nhận {count} người tham dự. Hẹn gặp Anh/Chị/Bạn tại buổi tiệc sinh nhật {shortName}!",
-      maybe: "CLB đã ghi nhận phản hồi của Anh/Chị/Bạn ({label} • {count} người). Rất mong sẽ được đón tiếp Anh/Chị/Bạn tại buổi lễ!",
-      no: "Rất tiếc vì Anh/Chị/Bạn chưa thể sắp xếp tham dự lần này. Cảm ơn tình cảm dành cho {shortName}!",
+      yes: "CLB đã ghi nhận {count} người tham dự. Hẹn gặp {pronoun} tại buổi tiệc sinh nhật {shortName}!",
+      maybe: "CLB đã ghi nhận phản hồi của {pronoun} ({label} • {count} người). Rất mong sẽ được đón tiếp {pronoun} tại buổi lễ!",
+      no: "Rất tiếc vì {pronoun} chưa thể sắp xếp tham dự lần này. Cảm ơn tình cảm dành cho {shortName}!",
     },
   },
 
@@ -341,8 +342,8 @@ export const eventConfig: EventConfig = {
 
   thanks: {
     headline: "TRÂN TRỌNG CẢM ƠN",
-    title: "CẢM ƠN ANH/CHỊ/BẠN ĐÃ LÀ MỘT PHẦN TRONG HÀNH TRÌNH CỦA CHÚNG MÌNH!",
-    message: "Cảm ơn Anh/Chị/Bạn đã luôn tin tưởng, đồng hành và là một mảnh ghép quý giá trong hành trình phát triển của CLB Kỹ sư Kinh tế (CEM - EEC).",
+    title: "CẢM ƠN {guestUpper} ĐÃ LÀ MỘT PHẦN TRONG HÀNH TRÌNH CỦA CHÚNG MÌNH!",
+    message: "Cảm ơn {pronoun} đã luôn tin tưởng, đồng hành và là một mảnh ghép quý giá trong hành trình phát triển của CLB Kỹ sư Kinh tế (CEM - EEC).",
     subMessage: "Hy vọng chúng ta sẽ cùng nhau tạo nên thật nhiều kỷ niệm đẹp trong đêm tiệc và tiếp tục viết tiếp những chương mới rực rỡ!",
     copyrightYear: 2026,
   },

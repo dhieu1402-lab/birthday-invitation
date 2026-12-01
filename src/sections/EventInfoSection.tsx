@@ -143,7 +143,7 @@ export const EventInfoSection: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-[11px] uppercase tracking-wider font-bold text-[#0284c7] font-display">
-                    Đầu mối đón tiếp Quý Thầy/Cô
+                    {rsvp.contactTitle ?? 'Phụ trách đón tiếp'}
                   </p>
                   <p className="text-sm sm:text-base font-bold text-[#0c4a6e] font-display">
                     {rsvp.contactPerson}

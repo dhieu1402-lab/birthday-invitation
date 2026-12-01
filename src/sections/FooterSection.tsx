@@ -98,7 +98,7 @@ export const FooterSection: React.FC = () => {
             <div className="mt-5 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-xs sm:text-sm text-[#e0f2fe] inline-flex flex-wrap items-center justify-center gap-2">
               <UserCheck className="w-4 h-4 text-[#f5c542] flex-shrink-0" />
               <span className="text-[#bae6fd]">
-                {thanks.receptionTitle ?? 'Đầu mối đón tiếp'}:
+                {thanks.receptionTitle ?? rsvp.contactTitle ?? 'Phụ trách đón tiếp'}:
               </span>
               <strong className="text-white font-display">
                 {rsvp.contactPerson}
