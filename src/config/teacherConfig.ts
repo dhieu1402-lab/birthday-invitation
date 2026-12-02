@@ -123,3 +123,21 @@ export const teacherEventConfig: EventConfig = {
     copyrightYear: 2026,
   },
 };
+
+/**
+ * Câu chữ riêng chỉ áp dụng khi mở link mời cá nhân (/thay-co.html?kinhmoi=...),
+ * giữ nguyên hoàn toàn nội dung của link chung khi không có tham số tên.
+ */
+export const teacherPersonalizedOverrides = {
+  invitation: {
+    body: "Nhân dịp kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {pronoun} tới tham dự Lễ Kỷ niệm Sinh nhật của CLB. Đây là dịp để các thế hệ sinh viên chúng em bày tỏ lòng tri ân sâu sắc trước sự quan tâm, dìu dắt và đồng hành quý báu của {pronoun} dành cho CLB trong suốt chặng đường vừa qua.",
+    subText: "Sự hiện diện của {pronoun} là niềm vinh dự to lớn và là nguồn động viên tinh thần quý báu đối với tập thể Ban Chủ Nhiệm cùng toàn thể thành viên CLB Kỹ sư Kinh tế.",
+  },
+  countdown: {
+    activeMessage:
+      "Nhiệt liệt chào mừng {pronoun} đến tham dự Lễ Kỷ niệm Sinh nhật 18 năm CLB {shortName}. Kính chúc {pronoun} có những khoảnh khắc thật ấm áp và đáng nhớ!",
+  },
+  thanks: {
+    title: "XIN CHÂN THÀNH CẢM ƠN {pronounUpper} ĐÃ LUÔN ĐỒNG HÀNH VÀ DÌU DẮT CHÚNG EM!",
+  },
+};

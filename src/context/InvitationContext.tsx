@@ -1,6 +1,9 @@
 import React, { useMemo } from 'react';
 import { eventConfig, type EventConfig } from '../config/eventConfig';
-import { teacherEventConfig } from '../config/teacherConfig';
+import {
+  teacherEventConfig,
+  teacherPersonalizedOverrides,
+} from '../config/teacherConfig';
 import {
   InvitationContext,
   type InvitationAudience,
@@ -44,9 +47,8 @@ function resolveGuestPronoun(
   if (!guestName) return defaultSalutation;
 
   if (audience === 'teacher') {
-    if (/^thầy(?:\s|$)/iu.test(guestName)) return 'Thầy';
     if (/^cô(?:\s|$)/iu.test(guestName)) return 'Cô';
-    return guestName;
+    return 'Thầy';
   }
 
   if (/^anh(?:\s|$)/iu.test(guestName)) return 'Anh';
@@ -126,8 +128,26 @@ export const InvitationProvider: React.FC<InvitationProviderProps> = ({
   children,
 }) => {
   const value = useMemo<InvitationContextValue>(() => {
-    const baseConfig = audience === 'teacher' ? teacherEventConfig : eventConfig;
+    const rawBaseConfig = audience === 'teacher' ? teacherEventConfig : eventConfig;
     const { guestName, explicitPronoun } = readPersonalizedParams();
+    const baseConfig: EventConfig =
+      audience === 'teacher' && guestName
+        ? {
+            ...rawBaseConfig,
+            invitation: {
+              ...rawBaseConfig.invitation,
+              ...teacherPersonalizedOverrides.invitation,
+            },
+            countdown: {
+              ...rawBaseConfig.countdown,
+              ...teacherPersonalizedOverrides.countdown,
+            },
+            thanks: {
+              ...rawBaseConfig.thanks,
+              ...teacherPersonalizedOverrides.thanks,
+            },
+          }
+        : rawBaseConfig;
     const defaultSalutation = audience === 'teacher' ? 'Quý Thầy/Cô' : 'Anh/Chị/Bạn';
     const guestDisplay = guestName ?? defaultSalutation;
     const guestPronoun = resolveGuestPronoun(
