@@ -62,7 +62,7 @@ export const clubEventConfig: EventConfig = {
     badge: "THIỆP MỜI CÁC CLB BẠN",
     headline: "TRÂN TRỌNG KÍNH MỜI",
     personalizedLabel: "Kính gửi:",
-    body: "Nhân dịp kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự Lễ Kỷ niệm Sinh nhật của CLB.\nĐây là dịp ý nghĩa để các CLB cùng gặp gỡ, giao lưu, thắt chặt tình đoàn kết và tiếp tục đồng hành trong những hoạt động sinh viên sắp tới.",
+    body: "Nhân dịp kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự Lễ Kỷ niệm Sinh nhật của CLB EEC.\nĐây là dịp ý nghĩa để các CLB cùng gặp gỡ, giao lưu, thắt chặt tình đoàn kết và tiếp tục đồng hành trong những hoạt động sinh viên sắp tới.",
     subText: "Sự hiện diện của {pronoun} là niềm vinh hạnh lớn và là nguồn cổ vũ tinh thần quý báu đối với tập thể Ban Chủ Nhiệm cùng toàn thể thành viên CEM - EEC.",
     signatureTitle: "Thay mặt Ban Tổ Chức",
     signatureName: "Ban Chủ Nhiệm CEM - EEC",
