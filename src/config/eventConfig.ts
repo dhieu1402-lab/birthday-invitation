@@ -179,7 +179,7 @@ export const eventConfig: EventConfig = {
     dateSubtitle: "Rất mong {pronoun} sắp xếp thời gian tham dự",
     startTime: "18:00",
     timeDisplay: "18:00 – 20:00 (Đón khách từ 17:40)",
-    arrivalReminder: "Đón khách & ổn định chỗ ngồi từ 17:40",
+    arrivalReminder: "Đón khách và ổn định chỗ ngồi từ 17:40",
     targetDateTime: "2026-12-12T18:00:00+07:00",
     venue: "Nhà Sàn 141",
     venueSubtitle: "141K Trương Định, phường Tương Mai, Hà Nội",
@@ -224,7 +224,7 @@ export const eventConfig: EventConfig = {
 
   countdown: {
     activeMessage: "Chào mừng {guest} đến với ngày hội sinh nhật của {shortName}. Chúc {pronoun} có những phút giây thật trọn vẹn và đáng nhớ!",
-    bannerNote: "Đón khách & ổn định chỗ ngồi từ 17:40 • Rất mong {pronoun} có mặt đúng giờ",
+    bannerNote: "Đón khách và ổn định chỗ ngồi từ 17:40 • Rất mong {pronoun} có mặt đúng giờ",
   },
 
   memoriesSection: {
@@ -256,7 +256,7 @@ export const eventConfig: EventConfig = {
     {
       id: "mem-3",
       url: "./images/memories/483523175_1254800126650777_3905750767790360718_n.jpg",
-      title: "Hội ngộ & Kết nối",
+      title: "Hội ngộ và Kết nối",
       caption: "Cùng nhau chia sẻ kinh nghiệm, truyền lửa đam mê nghề nghiệp",
       year: "Gắn kết",
     },
@@ -277,7 +277,7 @@ export const eventConfig: EventConfig = {
     {
       id: "mem-6",
       url: "./images/memories/497789275_1311573050973484_1031158740136861693_n.jpg",
-      title: "Hoạt động chuyên môn & Hội thảo",
+      title: "Hoạt động chuyên môn và Hội thảo",
       caption: "Tinh thần học hỏi, chia sẻ tri thức cùng nhau phát triển",
       year: "Tri thức",
     },

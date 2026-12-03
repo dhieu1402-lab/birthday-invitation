@@ -66,7 +66,7 @@ export const QRPayment: React.FC = () => {
         <div className="text-center max-w-2xl mx-auto mb-8 relative z-10">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase sn2-badge font-display mb-3">
             <HeartHandshake className="w-3.5 h-3.5 text-[#0284c7]" />
-            TẤM LÒNG & CHÚC PHÚC
+            TẤM LÒNG VÀ CHÚC PHÚC
           </span>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#0c4a6e] tracking-tight font-display">
             MÓN QUÀ NHỎ, TẤM LÒNG LỚN

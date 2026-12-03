@@ -26,7 +26,7 @@ export const teacherEventConfig: EventConfig = {
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateSubtitle: "Kính mong {pronoun} sắp xếp thời gian quý báu tới tham dự",
-    arrivalReminder: "Đón tiếp Quý Thầy/Cô & cựu thành viên từ 17:40",
+    arrivalReminder: "Đón tiếp Quý Thầy/Cô cùng cựu thành viên từ 17:40",
     venueSubtitle: "Không gian trang trọng, ấm cúng cùng các thế hệ sinh viên",
     sectionSubtitle: "Thông tin chi tiết để {pronoun} thuận tiện sắp xếp thời gian tham dự buổi lễ",
     timelineSubtitle: "Các nội dung chính trong buổi Lễ Kỷ niệm Sinh nhật 18 năm CLB",
@@ -91,7 +91,7 @@ export const teacherEventConfig: EventConfig = {
     description:
       "Để Ban Tổ Chức chu đáo trong công tác đón tiếp và sắp xếp vị trí danh dự, kính mong {pronoun} xác nhận thông tin tham dự bên dưới.",
     nameLabel: "Họ và tên Quý Thầy/Cô",
-    namePlaceholder: "VD: TS. Nguyễn Văn An - Bộ môn / Khoa KT&QLXD",
+    namePlaceholder: "VD: TS. Nguyễn Văn An - Bộ môn / Khoa Kinh tế và Quản lý Xây dựng",
     nameRequiredError: "Kính mong {pronoun} nhập họ tên để Ban Tổ Chức tiện đón tiếp.",
     phoneLabel: "Số điện thoại liên hệ",
     phonePlaceholder: "Nhập SĐT hoặc Zalo để BTC tiện liên hệ đón tiếp",

@@ -48,7 +48,7 @@ export const EventInfoSection: React.FC = () => {
         <RevealOnScroll variant="up" className="text-center mb-10">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase sn2-badge font-display mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#0284c7]" />
-            THỜI GIAN & ĐỊA ĐIỂM
+            THỜI GIAN VÀ ĐỊA ĐIỂM
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0c4a6e] tracking-tight font-display">
             THÔNG TIN SỰ KIỆN
