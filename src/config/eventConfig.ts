@@ -172,7 +172,7 @@ export const eventConfig: EventConfig = {
 
   event: {
     title: "LỄ KỶ NIỆM SINH NHẬT CLB KỸ SƯ KINH TẾ",
-    theme: "The 18th Horizon – Kiến tạo chân trời mới",
+    theme: "Chung một hành trình – Vươn tới tương lai",
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateDisplay: "Thứ Bảy, 12/12/2026",
