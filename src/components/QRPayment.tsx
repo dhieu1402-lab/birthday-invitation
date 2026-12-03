@@ -73,9 +73,9 @@ export const QRPayment: React.FC = () => {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#88cef4] to-[#0284c7] mx-auto mt-4 rounded-full"></div>
           <p className="text-[#0369a1] text-sm sm:text-base mt-4 leading-relaxed">
-            Nếu Anh/Chị/Bạn muốn gửi một món quà nhỏ thay cho lời chúc mừng đến CLB, chúng mình xin phép gửi thông tin bên dưới.
+            Nếu Anh/Chị muốn gửi một món quà nhỏ thay cho lời chúc mừng đến CLB, chúng em xin phép gửi thông tin bên dưới.
             <br />
-            <strong className="text-[#0c4a6e] font-semibold">Sự hiện diện và tình cảm của Anh/Chị/Bạn đã là món quà tuyệt vời nhất!</strong>
+            <strong className="text-[#0c4a6e] font-semibold">Sự hiện diện và tình cảm của Anh/Chị đã là món quà tuyệt vời nhất!</strong>
           </p>
         </div>
 
@@ -223,7 +223,7 @@ export const QRPayment: React.FC = () => {
             <div className="flex items-start gap-2 text-xs text-[#0369a1] mt-1">
               <Sparkles className="w-4 h-4 text-[#f5c542] flex-shrink-0 mt-0.5" />
               <span>
-                Mọi lời chúc hay sự hiện diện của Anh/Chị/Bạn tại buổi lễ đều là động lực quý báu để CLB tiếp tục phát triển!
+                Mọi lời chúc hay sự hiện diện của Anh/Chị tại buổi lễ đều là động lực quý báu để CLB tiếp tục phát triển!
               </span>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { eventConfig, type EventConfig } from '../config/eventConfig';
+import { clubEventConfig } from '../config/clubConfig';
 import {
   teacherEventConfig,
   teacherPersonalizedOverrides,
@@ -128,7 +129,12 @@ export const InvitationProvider: React.FC<InvitationProviderProps> = ({
   children,
 }) => {
   const value = useMemo<InvitationContextValue>(() => {
-    const rawBaseConfig = audience === 'teacher' ? teacherEventConfig : eventConfig;
+    const rawBaseConfig =
+      audience === 'teacher'
+        ? teacherEventConfig
+        : audience === 'club'
+          ? clubEventConfig
+          : eventConfig;
     const { guestName, explicitPronoun } = readPersonalizedParams();
     const baseConfig: EventConfig =
       audience === 'teacher' && guestName
@@ -148,7 +154,12 @@ export const InvitationProvider: React.FC<InvitationProviderProps> = ({
             },
           }
         : rawBaseConfig;
-    const defaultSalutation = audience === 'teacher' ? 'Quý Thầy/Cô' : 'Anh/Chị/Bạn';
+    const defaultSalutation =
+      audience === 'teacher'
+        ? 'Quý Thầy/Cô'
+        : audience === 'club'
+          ? 'Quý CLB'
+          : 'Anh/Chị';
     const guestDisplay = guestName ?? defaultSalutation;
     const guestPronoun = resolveGuestPronoun(
       audience,

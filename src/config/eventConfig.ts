@@ -56,6 +56,7 @@ export interface RsvpConfig {
   };
   guestCountLabel: string;
   guestUnitLabel: string;
+  maxGuestCount?: number;
   notePlaceholder: string;
   submitButtonText: string;
   thankYouPrefix: string;
@@ -303,11 +304,11 @@ export const eventConfig: EventConfig = {
     contactHotline: "0329169499",
     contactEmail: "clbkysukinhte@gmail.com",
     facebookUrl: "https://www.facebook.com/cem.eec?locale=vi_VN",
-    guestGroup: "Khách mời / Thành viên",
+    guestGroup: "Anh/Chị cựu thành viên",
     attendancePrefix: "",
     title: "Xác nhận tham dự",
     description: "Không gian buổi lễ có giới hạn chỗ ngồi, {pronoun} nhắn giúp CLB một dòng để BTC giữ đúng chỗ nhé.",
-    nameLabel: "Tên của Anh/Chị/Bạn",
+    nameLabel: "Tên của Anh/Chị",
     namePlaceholder: "Nhập họ tên (VD: Nguyễn Văn An)",
     nameRequiredError: "Vui lòng nhập tên của {pronoun}.",
     phoneLabel: "Số điện thoại liên hệ",
@@ -342,7 +343,7 @@ export const eventConfig: EventConfig = {
 
   thanks: {
     headline: "TRÂN TRỌNG CẢM ƠN",
-    title: "CẢM ƠN {guestUpper} ĐÃ LÀ MỘT PHẦN TRONG HÀNH TRÌNH CỦA CHÚNG MÌNH!",
+    title: "CẢM ƠN {guestUpper} ĐÃ LÀ MỘT PHẦN TRONG HÀNH TRÌNH CỦA CHÚNG EM!",
     message: "Cảm ơn {pronoun} đã luôn tin tưởng, đồng hành và là một mảnh ghép quý giá trong hành trình phát triển của CLB Kỹ sư Kinh tế (CEM - EEC).",
     subMessage: "Hy vọng chúng ta sẽ cùng nhau tạo nên thật nhiều kỷ niệm đẹp trong đêm tiệc và tiếp tục viết tiếp những chương mới rực rỡ!",
     copyrightYear: 2026,
