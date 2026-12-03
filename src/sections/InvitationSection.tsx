@@ -86,11 +86,11 @@ export const InvitationSection: React.FC = () => {
           </div>
 
           {/* Signature Box */}
-          <div className="mt-9 pt-6 border-t border-[#0284c7]/15 max-w-sm mx-auto flex flex-col items-center">
+          <div className="mt-9 pt-6 border-t border-[#0284c7]/15 max-w-lg mx-auto flex flex-col items-center">
             <span className="text-xs uppercase tracking-widest text-slate-500 font-semibold font-display">
               {invitation.signatureTitle}
             </span>
-            <p className="font-script text-3xl sm:text-4xl text-[#1f6fac] font-bold mt-1">
+            <p className="font-script text-[22px] sm:text-3xl md:text-4xl text-[#1f6fac] font-bold mt-1 whitespace-nowrap">
               {invitation.signatureName}
             </p>
           </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Clock, MapPin, Navigation, Sparkles, Building2, ListChecks, UserCheck } from 'lucide-react';
+import { Calendar, Clock, MapPin, Navigation, Sparkles, Building2, UserCheck } from 'lucide-react';
 import { useInvitation } from '../context/useInvitation';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
@@ -95,10 +95,6 @@ export const EventInfoSection: React.FC = () => {
         {event.timeline && event.timeline.length > 0 && (
           <RevealOnScroll variant="scale" className="sn2-paper-card rounded-3xl p-6 sm:p-9 mb-10">
             <div className="text-center mb-8">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase sn2-badge font-display mb-2">
-                <ListChecks className="w-3.5 h-3.5 text-[#0284c7]" />
-                KỊCH BẢN CHƯƠNG TRÌNH
-              </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#0c4a6e] font-display">
                 Lịch Trình Dự Kiến
               </h3>
