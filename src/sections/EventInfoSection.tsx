@@ -36,7 +36,7 @@ export const EventInfoSection: React.FC = () => {
       icon: MapPin,
       title: 'ĐỊA CHỈ CHI TIẾT',
       value: event.address,
-      subtitle: 'Khuôn viên Trường ĐH Xây dựng Hà Nội',
+      subtitle: 'Bấm nút bên dưới để mở chỉ đường Google Maps',
       iconBg: 'bg-[#e0f2fe]',
       iconColor: 'text-[#0284c7]',
     },

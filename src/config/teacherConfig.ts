@@ -33,27 +33,27 @@ export const teacherEventConfig: EventConfig = {
     timeline: [
       {
         time: "17:30 – 18:00",
-        title: "Đón tiếp Quý Thầy/Cô & Đại biểu",
+        title: "Mở đầu & Đón tiếp Quý Thầy/Cô",
         description:
-          "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô, đại diện Khoa, các thế hệ cựu thành viên và chụp ảnh lưu niệm trước giờ khai mạc.",
+          "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô, đại biểu và cựu thành viên, chụp ảnh lưu niệm trước giờ khai mạc (18:00).",
       },
       {
-        time: "18:00 – 18:30",
-        title: "Khai mạc & Đại diện Khoa phát biểu",
+        time: "18:00 – 18:45",
+        title: "Văn nghệ, Khai mạc & Kiện toàn BCN",
         description:
-          "Nhìn lại chặng đường 18 năm hình thành và trưởng thành, lắng nghe những chia sẻ, định hướng và lời chúc mừng từ Quý Thầy/Cô Khoa Kinh tế & Quản lý Xây dựng.",
+          "Văn nghệ chào mừng, tuyên bố lý do, phát biểu khai mạc chương trình và lễ kiện toàn Ban Chủ Nhiệm, trao quyết định.",
       },
       {
-        time: "18:30 – 19:15",
-        title: "Nghi thức Kỷ niệm 18 năm & Tri ân",
+        time: "18:45 – 19:30",
+        title: "Phát biểu của Thầy/Cô, Trình chiếu & Chúc mừng",
         description:
-          "Thực hiện nghi thức cắt bánh mừng sinh nhật lần thứ 18 của CLB, bày tỏ lòng tri ân sâu sắc tới Quý Thầy/Cô và các thế hệ đi trước đã luôn đồng hành.",
+          "Lắng nghe chia sẻ từ Quý Thầy/Cô, BCN F17 – F18, trình chiếu video quá trình hoạt động, tặng quà chúc mừng và CN F18 phát biểu.",
       },
       {
-        time: "19:15 – 21:30",
-        title: "Giao lưu văn nghệ & Tiệc thân mật",
+        time: "19:30 – 20:00",
+        title: "Cắt bánh Sinh nhật, Mini game & Bế mạc",
         description:
-          "Thưởng thức các tiết mục văn nghệ do sinh viên CLB biểu diễn và cùng dùng bữa tiệc ấm cúng, gắn kết thầy trò và các thế hệ thành viên CEM - EEC.",
+          "Văn nghệ, thực hiện nghi thức cắt bánh mừng sinh nhật 18 năm, chụp ảnh lưu niệm, mini game và bế mạc tiễn khách lúc 20:00.",
       },
     ],
   },
