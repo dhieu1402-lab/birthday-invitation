@@ -107,14 +107,14 @@ export const EventInfoSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="relative max-w-3xl mx-auto pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#88cef4] before:via-[#0284c7] before:to-[#7dd3fc]">
+            <div className="relative max-w-3xl mx-auto pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-[#88cef4] before:via-[#0284c7] before:to-[#7dd3fc]">
               {event.timeline.map((item, idx) => (
                 <RevealOnScroll key={idx} variant="right" delayMs={idx * 90} className="relative group">
                   {/* Timeline Node */}
-                  <div className="absolute -left-[22px] sm:-left-[25px] top-1.5 w-4 h-4 rounded-full bg-[#f5c542] border-2 border-white shadow ring-2 ring-[#0284c7]/30 group-hover:scale-110 transition-transform" />
+                  <div className="absolute -left-[22px] sm:-left-[25px] top-4 sm:top-5 w-4 h-4 rounded-full bg-[#f5c542] border-2 border-white shadow ring-2 ring-[#0284c7]/30 group-hover:scale-110 transition-transform" />
 
-                  <div className="p-4 sm:p-5 rounded-2xl bg-[#f0f9ff] border border-[#0284c7]/15 group-hover:border-[#38bdf8] transition-colors">
-                    <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+                  <div className="p-3.5 sm:p-4 rounded-2xl bg-[#f0f9ff] border border-[#0284c7]/15 group-hover:border-[#38bdf8] transition-colors">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0284c7] text-white font-display tabular-nums">
                         <Clock className="w-3 h-3" />
                         {item.time}
@@ -123,9 +123,6 @@ export const EventInfoSection: React.FC = () => {
                         {item.title}
                       </h4>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#0369a1] leading-relaxed">
-                      {item.description}
-                    </p>
                   </div>
                 </RevealOnScroll>
               ))}

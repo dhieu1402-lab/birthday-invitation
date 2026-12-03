@@ -33,27 +33,27 @@ export const teacherEventConfig: EventConfig = {
     timeline: [
       {
         time: "17:30 – 18:00",
-        title: "Mở đầu & Đón tiếp Quý Thầy/Cô",
+        title: "Đón khách",
         description:
           "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô, đại biểu và cựu thành viên, chụp ảnh lưu niệm trước giờ khai mạc (18:00).",
       },
       {
         time: "18:00 – 18:45",
-        title: "Văn nghệ, Khai mạc & Kiện toàn BCN",
+        title: "Khai mạc và kiện toàn ban chủ nhiệm F18",
         description:
-          "Văn nghệ chào mừng, tuyên bố lý do, phát biểu khai mạc chương trình và lễ kiện toàn Ban Chủ Nhiệm, trao quyết định.",
+          "Văn nghệ chào mừng, tuyên bố lý do, phát biểu khai mạc chương trình và lễ kiện toàn Ban Chủ Nhiệm F18, trao quyết định.",
       },
       {
-        time: "18:45 – 19:30",
-        title: "Phát biểu của Thầy/Cô, Trình chiếu & Chúc mừng",
+        time: "18:45 – 19:50",
+        title: "Giao lưu và chúc mừng sinh nhật",
         description:
-          "Lắng nghe chia sẻ từ Quý Thầy/Cô, BCN F17 – F18, trình chiếu video quá trình hoạt động, tặng quà chúc mừng và CN F18 phát biểu.",
+          "Lắng nghe chia sẻ từ Quý Thầy/Cô, BCN F17 – F18, trình chiếu video quá trình hoạt động, tặng quà, cắt bánh sinh nhật và chụp ảnh lưu niệm.",
       },
       {
-        time: "19:30 – 20:00",
-        title: "Cắt bánh Sinh nhật, Mini game & Bế mạc",
+        time: "19:50 – 20:00",
+        title: "Bế mạc",
         description:
-          "Văn nghệ, thực hiện nghi thức cắt bánh mừng sinh nhật 18 năm, chụp ảnh lưu niệm, mini game và bế mạc tiễn khách lúc 20:00.",
+          "Mini game giao lưu, bế mạc buổi lễ và tiễn khách lúc 20:00.",
       },
     ],
   },
