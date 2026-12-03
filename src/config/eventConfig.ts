@@ -192,7 +192,7 @@ export const eventConfig: EventConfig = {
       {
         time: "17:30 – 18:00",
         title: "Đón khách",
-        description: "Đón tiếp đại biểu, thầy cô, cựu thành viên, chụp ảnh check-in và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
+        description: "Đón tiếp thầy cô, cựu thành viên và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
       },
       {
         time: "18:00 – 18:45",
@@ -224,7 +224,7 @@ export const eventConfig: EventConfig = {
 
   countdown: {
     activeMessage: "Chào mừng {guest} đến với ngày hội sinh nhật của {shortName}. Chúc {pronoun} có những phút giây thật trọn vẹn và đáng nhớ!",
-    bannerNote: "Đón khách & chụp ảnh lưu niệm từ 17:30 • Rất mong {pronoun} có mặt đúng giờ",
+    bannerNote: "Đón khách & ổn định chỗ ngồi từ 17:30 • Rất mong {pronoun} có mặt đúng giờ",
   },
 
   memoriesSection: {

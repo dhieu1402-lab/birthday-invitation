@@ -26,7 +26,7 @@ export const teacherEventConfig: EventConfig = {
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateSubtitle: "Kính mong {pronoun} sắp xếp thời gian quý báu tới tham dự",
-    arrivalReminder: "Đón tiếp Quý Thầy/Cô & đại biểu từ 17:30",
+    arrivalReminder: "Đón tiếp Quý Thầy/Cô & cựu thành viên từ 17:30",
     venueSubtitle: "Không gian trang trọng, ấm cúng cùng các thế hệ sinh viên",
     sectionSubtitle: "Thông tin chi tiết để {pronoun} thuận tiện sắp xếp thời gian tham dự buổi lễ",
     timelineSubtitle: "Các nội dung chính trong buổi Lễ Kỷ niệm Sinh nhật 18 năm CLB",
@@ -35,7 +35,7 @@ export const teacherEventConfig: EventConfig = {
         time: "17:30 – 18:00",
         title: "Đón khách",
         description:
-          "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô, đại biểu và cựu thành viên, chụp ảnh lưu niệm trước giờ khai mạc (18:00).",
+          "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô, cựu thành viên và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
       },
       {
         time: "18:00 – 18:45",
