@@ -85,6 +85,7 @@ export const teacherEventConfig: EventConfig = {
     contactTitle: "Phụ trách đón tiếp",
     contactPerson: "Đỗ Thanh Phương",
     contactRole: "Trưởng ban Đối Ngoại",
+    contactHotline: "0329169499",
     guestGroup: "Quý Thầy/Cô",
     attendancePrefix: "[Thầy/Cô] ",
     title: "Xác nhận tham dự",

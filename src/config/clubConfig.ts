@@ -85,6 +85,7 @@ export const clubEventConfig: EventConfig = {
     contactTitle: "Phụ trách đón tiếp",
     contactPerson: "Đỗ Thanh Phương",
     contactRole: "Trưởng ban Đối Ngoại",
+    contactHotline: "0329169499",
     guestGroup: "CLB bạn / Đối tác",
     attendancePrefix: "[CLB] ",
     title: "Xác nhận tham dự",
