@@ -116,7 +116,7 @@ const AppContent: React.FC = () => {
           <SectionDivider />
 
           {/* Section 4: Đếm ngược giờ bắt đầu */}
-          <section id="countdown" className="relative w-full py-8 sm:py-10">
+          <section id="countdown" className="relative w-full py-5 sm:py-7">
             <Countdown />
           </section>
 

@@ -49,7 +49,7 @@ export const QRPayment: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <div className="w-full max-w-4xl mx-auto px-4 py-1 sm:py-2">
       <RevealOnScroll variant="up">
         <div className="relative sn2-paper-card rounded-3xl p-6 sm:p-10 overflow-hidden">
         {/* Corner Accents */}

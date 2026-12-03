@@ -11,7 +11,7 @@ export const SectionDivider: React.FC = () => {
     <RevealOnScroll variant="scale">
       <div
         aria-hidden="true"
-        className="w-full max-w-3xl mx-auto px-6 py-3 sm:py-5 flex items-center justify-center gap-3 sm:gap-4 select-none"
+        className="w-full max-w-3xl mx-auto px-6 py-1.5 sm:py-2.5 flex items-center justify-center gap-3 sm:gap-4 select-none"
       >
         <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#7dd3fc] to-[#0284c7]/45" />
         <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#0284c7]/20 shadow-sm">

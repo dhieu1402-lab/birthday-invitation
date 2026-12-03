@@ -46,8 +46,8 @@ export const ImageGallery: React.FC = () => {
   }, [selectedImageIndex, memories.length]);
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 py-6 sm:py-8">
-      <RevealOnScroll variant="up" className="text-center mb-10">
+    <div className="w-full max-w-6xl mx-auto px-4 py-1 sm:py-2">
+      <RevealOnScroll variant="up" className="text-center mb-8">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase sn2-badge font-display mb-3">
           <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
           HÀNH TRÌNH ĐÁNG NHỚ
