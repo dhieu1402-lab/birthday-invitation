@@ -35,7 +35,7 @@ export const teacherEventConfig: EventConfig = {
         time: "17:40 – 18:00",
         title: "Đón khách",
         description:
-          "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
+          "Đón tiếp khách mời và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
       },
       {
         time: "18:00 – 18:45",
