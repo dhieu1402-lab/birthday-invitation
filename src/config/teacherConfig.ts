@@ -26,13 +26,13 @@ export const teacherEventConfig: EventConfig = {
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateSubtitle: "Kính mong {pronoun} sắp xếp thời gian quý báu tới tham dự",
-    arrivalReminder: "Đón tiếp Quý Thầy/Cô & cựu thành viên từ 17:30",
+    arrivalReminder: "Đón tiếp Quý Thầy/Cô & cựu thành viên từ 17:40",
     venueSubtitle: "Không gian trang trọng, ấm cúng cùng các thế hệ sinh viên",
     sectionSubtitle: "Thông tin chi tiết để {pronoun} thuận tiện sắp xếp thời gian tham dự buổi lễ",
     timelineSubtitle: "Các nội dung chính trong buổi Lễ Kỷ niệm Sinh nhật 18 năm CLB",
     timeline: [
       {
-        time: "17:30 – 18:00",
+        time: "17:40 – 18:00",
         title: "Đón khách",
         description:
           "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô, cựu thành viên và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
@@ -72,7 +72,7 @@ export const teacherEventConfig: EventConfig = {
     activeMessage:
       "Nhiệt liệt chào mừng {guest} đến tham dự Lễ Kỷ niệm Sinh nhật 18 năm CLB {shortName}. Kính chúc {pronoun} có những khoảnh khắc thật ấm áp và đáng nhớ!",
     bannerNote:
-      "Đón tiếp Quý Thầy/Cô từ 17:30 • Sự hiện diện của {pronoun} là niềm vinh hạnh của CLB",
+      "Đón tiếp Quý Thầy/Cô từ 17:40 • Sự hiện diện của {pronoun} là niềm vinh hạnh của CLB",
   },
 
   memoriesSection: {

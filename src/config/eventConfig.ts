@@ -178,8 +178,8 @@ export const eventConfig: EventConfig = {
     dateDisplay: "Thứ Bảy, 12/12/2026",
     dateSubtitle: "Rất mong {pronoun} sắp xếp thời gian tham dự",
     startTime: "18:00",
-    timeDisplay: "18:00 – 20:00 (Đón khách từ 17:30)",
-    arrivalReminder: "Đón khách & ổn định chỗ ngồi từ 17:30",
+    timeDisplay: "18:00 – 20:00 (Đón khách từ 17:40)",
+    arrivalReminder: "Đón khách & ổn định chỗ ngồi từ 17:40",
     targetDateTime: "2026-12-12T18:00:00+07:00",
     venue: "Nhà Sàn 141",
     venueSubtitle: "141K Trương Định, phường Tương Mai, Hà Nội",
@@ -190,7 +190,7 @@ export const eventConfig: EventConfig = {
     // Lịch trình 4 mục chính - tóm tắt từ kịch bản chi tiết BTC
     timeline: [
       {
-        time: "17:30 – 18:00",
+        time: "17:40 – 18:00",
         title: "Đón khách",
         description: "Đón tiếp thầy cô, cựu thành viên và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
       },
@@ -224,7 +224,7 @@ export const eventConfig: EventConfig = {
 
   countdown: {
     activeMessage: "Chào mừng {guest} đến với ngày hội sinh nhật của {shortName}. Chúc {pronoun} có những phút giây thật trọn vẹn và đáng nhớ!",
-    bannerNote: "Đón khách & ổn định chỗ ngồi từ 17:30 • Rất mong {pronoun} có mặt đúng giờ",
+    bannerNote: "Đón khách & ổn định chỗ ngồi từ 17:40 • Rất mong {pronoun} có mặt đúng giờ",
   },
 
   memoriesSection: {
