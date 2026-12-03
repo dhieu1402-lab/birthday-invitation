@@ -163,7 +163,7 @@ export const eventConfig: EventConfig = {
   },
 
   envelope: {
-    badge: "THIỆP MỜI ĐIỆN TỬ CHÍNH THỨC",
+    badge: "THIỆP MỜI TRÂN TRỌNG",
     cardHeadline: "Trân Trọng Kính Mời!",
     cardSubtitle: "Kính mời {guest} tham dự tiệc sinh nhật CLB",
     personalizedPrefix: "Trân trọng kính mời:",
