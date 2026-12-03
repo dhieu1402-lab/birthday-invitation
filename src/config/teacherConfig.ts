@@ -62,7 +62,7 @@ export const teacherEventConfig: EventConfig = {
     badge: "THIỆP MỜI QUÝ THẦY/CÔ",
     headline: "TRÂN TRỌNG KÍNH MỜI",
     personalizedLabel: "Kính gửi:",
-    body: "Nhân dịp sinh nhật kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự buổi Lễ Kỷ Niệm của CLB. Đây là dịp để các thế hệ sinh viên chúng em được bày tỏ lòng tri ân sâu sắc tới {pronoun} đã luôn tận tâm dìu dắt, đồng hành và tạo điều kiện cho CLB phát triển trong suốt chặng đường vừa qua.",
+    body: "Nhân dịp sinh nhật kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự buổi Lễ Kỷ Niệm của CLB. Đây là dịp đặc biệt để các thế hệ thành viên CLB cùng nhìn lại chặng đường đã qua, đồng thời bày tỏ lòng tri ân sâu sắc trước sự quan tâm, dìu dắt và đồng hành quý báu của Thầy/Cô đối với CLB trong suốt những năm qua.",
     subText: "Sự hiện diện của {pronoun} là niềm vinh dự to lớn và là nguồn động viên tinh thần quý báu đối với tập thể Ban Chủ Nhiệm cùng toàn thể thành viên CLB Kỹ sư Kinh tế.",
     signatureTitle: "Thay mặt Ban Tổ Chức",
     signatureName: "Ban Chủ Nhiệm CEM - EEC",
