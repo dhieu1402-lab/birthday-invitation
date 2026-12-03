@@ -20,10 +20,12 @@ export const RSVPSection: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
   const attendanceLabelMap: Record<AttendanceStatus, string> = rsvp.attendanceLabels;
+  const maxGuestCount = Math.max(1, rsvp.maxGuestCount ?? 20);
+  const hasStrictGuestLimit = rsvp.maxGuestCount !== undefined;
 
   const formatTemplate = (template: string) =>
     template
-      .replaceAll('{count}', String(guestCount))
+      .replaceAll('{count}', String(Math.min(maxGuestCount, Math.max(1, guestCount))))
       .replaceAll('{unit}', rsvp.guestUnitLabel)
       .replaceAll('{label}', attendanceLabelMap[attendance])
       .replaceAll('{shortName}', club.shortName);
@@ -34,7 +36,7 @@ export const RSVPSection: React.FC = () => {
       setGuestCount(1);
       return;
     }
-    setGuestCount(Math.min(20, Math.max(1, parsed)));
+    setGuestCount(Math.min(maxGuestCount, Math.max(1, parsed)));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -48,13 +50,14 @@ export const RSVPSection: React.FC = () => {
 
     setIsSubmitting(true);
 
+    const normalizedGuestCount = Math.min(maxGuestCount, Math.max(1, guestCount));
     const payload = {
       fullName: fullName.trim(),
       phone: phone.trim(),
       attendance,
       attendanceText: `${rsvp.attendancePrefix ?? ''}${attendanceLabelMap[attendance]}`,
       guestGroup: rsvp.guestGroup,
-      guestCount: attendance === 'no' ? 0 : guestCount,
+      guestCount: attendance === 'no' ? 0 : normalizedGuestCount,
       message: note.trim(),
       submittedAt: new Date().toISOString(),
     };
@@ -214,18 +217,26 @@ export const RSVPSection: React.FC = () => {
               {/* Số người tham dự */}
               {attendance !== 'no' && (
                 <div className="flex items-center justify-between gap-4 pt-1">
-                  <label
-                    htmlFor="rsvp-guest-count"
-                    className="text-xs sm:text-sm font-bold text-[#0c4a6e] font-display"
-                  >
-                    {rsvp.guestCountLabel}
-                  </label>
+                  <div>
+                    <label
+                      htmlFor="rsvp-guest-count"
+                      className="block text-xs sm:text-sm font-bold text-[#0c4a6e] font-display"
+                    >
+                      {rsvp.guestCountLabel}
+                    </label>
+                    {hasStrictGuestLimit && (
+                      <span className="inline-block text-[11px] font-medium text-[#0284c7] mt-0.5">
+                        Tối đa {maxGuestCount} {rsvp.guestUnitLabel}
+                      </span>
+                    )}
+                  </div>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setGuestCount((prev) => Math.max(1, prev - 1))}
+                      disabled={guestCount <= 1}
                       aria-label="Giảm số người"
-                      className="w-8 h-10 rounded-xl border border-[#0284c7]/18 bg-white hover:bg-[#f0f9ff] text-[#0c4a6e] font-bold transition-colors cursor-pointer"
+                      className="w-8 h-10 rounded-xl border border-[#0284c7]/18 bg-white hover:bg-[#f0f9ff] text-[#0c4a6e] font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       -
                     </button>
@@ -233,16 +244,17 @@ export const RSVPSection: React.FC = () => {
                       id="rsvp-guest-count"
                       type="number"
                       min={1}
-                      max={20}
+                      max={maxGuestCount}
                       value={guestCount}
                       onChange={(e) => handleGuestCountChange(e.target.value)}
                       className="w-16 h-10 text-center rounded-2xl bg-white border border-[#0284c7]/18 text-[#0c4a6e] font-bold text-sm focus:outline-none focus:border-[#0284c7] tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
-                      onClick={() => setGuestCount((prev) => Math.min(20, prev + 1))}
+                      onClick={() => setGuestCount((prev) => Math.min(maxGuestCount, prev + 1))}
+                      disabled={guestCount >= maxGuestCount}
                       aria-label="Tăng số người"
-                      className="w-8 h-10 rounded-xl border border-[#0284c7]/18 bg-white hover:bg-[#f0f9ff] text-[#0c4a6e] font-bold transition-colors cursor-pointer"
+                      className="w-8 h-10 rounded-xl border border-[#0284c7]/18 bg-white hover:bg-[#f0f9ff] text-[#0c4a6e] font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       +
                     </button>

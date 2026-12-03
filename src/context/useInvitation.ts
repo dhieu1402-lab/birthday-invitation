@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import { eventConfig, type EventConfig } from '../config/eventConfig';
 
-export type InvitationAudience = 'default' | 'teacher';
+export type InvitationAudience = 'default' | 'teacher' | 'club';
 
 export interface InvitationContextValue {
   audience: InvitationAudience;

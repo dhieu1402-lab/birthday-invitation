@@ -19,6 +19,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         teacher: resolve(import.meta.dirname, 'thay-co.html'),
+        club: resolve(import.meta.dirname, 'clb.html'),
       },
     },
   },
