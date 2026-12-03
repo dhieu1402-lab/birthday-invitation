@@ -41,7 +41,7 @@ export const teacherEventConfig: EventConfig = {
         time: "18:00 – 18:45",
         title: "Khai mạc và kiện toàn ban chủ nhiệm F18",
         description:
-          "Văn nghệ chào mừng, tuyên bố lý do, phát biểu khai mạc chương trình và lễ kiện toàn Ban Chủ Nhiệm F18, trao quyết định.",
+          "Văn nghệ chào mừng, phát biểu khai mạc chương trình và lễ kiện toàn Ban Chủ Nhiệm F18, trao quyết định.",
       },
       {
         time: "18:45 – 19:50",
