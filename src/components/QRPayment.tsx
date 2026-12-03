@@ -21,13 +21,20 @@ export const QRPayment: React.FC = () => {
   const [isQrZoomed, setIsQrZoomed] = useState(false);
 
   const qrParams = new URLSearchParams({
-    addInfo: bank.transferMessage,
     accountName: bank.accountName,
   });
   if (bank.defaultAmount && bank.defaultAmount.trim() !== '') {
     qrParams.set('amount', bank.defaultAmount.trim());
   }
-  const vietQrDynamicUrl = `https://img.vietqr.io/image/${bank.bankCode}-${bank.accountNumber}-compact.png?${qrParams.toString()}`;
+  // Omit addInfo so banking apps keep the transfer message field editable
+  const vietQrUrl = `https://img.vietqr.io/image/${bank.bankCode}-${bank.accountNumber}-compact.png?${qrParams.toString()}`;
+
+  const handleQrError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = 'true';
+    img.src = bank.qrImage;
+  };
 
   const handleCopy = (text: string, field: 'account' | 'message') => {
     navigator.clipboard.writeText(text);
@@ -39,7 +46,7 @@ export const QRPayment: React.FC = () => {
 
   const handleDownloadQr = () => {
     const link = document.createElement('a');
-    link.href = vietQrDynamicUrl;
+    link.href = vietQrUrl;
     link.download = `QR-Mung-Sinh-Nhat-${bank.accountNumber}.png`;
     link.target = '_blank';
     link.rel = 'noreferrer';
@@ -90,15 +97,10 @@ export const QRPayment: React.FC = () => {
                 title="Nhấn để phóng to mã QR"
               >
                 <img
-                  src={vietQrDynamicUrl}
+                  src={vietQrUrl}
                   alt="QR Chuyển khoản mừng sinh nhật"
                   className="w-full h-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-102"
-                  onError={(e) => {
-                    const img = e.target as HTMLImageElement;
-                    if (img.dataset.fallbackApplied) return;
-                    img.dataset.fallbackApplied = 'true';
-                    img.src = bank.qrImage;
-                  }}
+                  onError={handleQrError}
                 />
                 {/* Zoom overlay hint */}
                 <div className="absolute inset-0 bg-[#041f3d]/45 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300">
@@ -256,9 +258,10 @@ export const QRPayment: React.FC = () => {
 
               <div className="bg-[#f0f9ff] p-3 rounded-2xl border border-[#7dd3fc]/50 max-w-[280px]">
                 <img
-                  src={vietQrDynamicUrl}
+                  src={vietQrUrl}
                   alt="QR Chuyển khoản phóng to"
                   className="w-full h-auto object-contain rounded-xl"
+                  onError={handleQrError}
                 />
               </div>
 
