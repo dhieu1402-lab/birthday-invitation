@@ -64,10 +64,10 @@ export const FooterSection: React.FC = () => {
         </h2>
 
         {/* Message */}
-        <p className="text-[#e0f2fe] text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-3">
+        <p className="text-[#e0f2fe] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-3 whitespace-pre-line">
           {thanks.message}
         </p>
-        <p className="text-[#bae6fd]/85 text-xs sm:text-sm max-w-lg mx-auto font-light italic mb-8">
+        <p className="text-[#bae6fd]/85 text-xs sm:text-sm max-w-xl mx-auto font-light italic mb-8 whitespace-pre-line">
           “{thanks.subMessage}”
         </p>
 

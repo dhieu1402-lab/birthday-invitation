@@ -116,9 +116,9 @@ export const teacherEventConfig: EventConfig = {
     headline: "TRÂN TRỌNG TRI ÂN",
     title: "XIN CHÂN THÀNH CẢM ƠN {guestUpper} ĐÃ LUÔN ĐỒNG HÀNH VÀ DÌU DẮT CHÚNG EM!",
     message:
-      "Tập thể CLB Kỹ sư Kinh tế (CEM - EEC) xin gửi lời tri ân sâu sắc tới {pronoun} vì sự quan tâm, tin tưởng và những định hướng quý báu dành cho các thế hệ sinh viên của CLB.",
+      "Tập thể CLB Kỹ sư Kinh tế (CEM - EEC) xin gửi lời tri ân sâu sắc\ntới {pronoun} vì sự quan tâm, tin tưởng và những định hướng quý báu\ndành cho các thế hệ sinh viên của CLB.",
     subMessage:
-      "Kính chúc {pronoun} luôn dồi dào sức khỏe, hạnh phúc và tiếp tục gặt hái nhiều thành công trên sự nghiệp trồng người!",
+      "Kính chúc {pronoun} luôn dồi dào sức khỏe, hạnh phúc\nvà tiếp tục gặt hái nhiều thành công trên sự nghiệp trồng người!",
     receptionTitle: "Phụ trách đón tiếp",
     copyrightYear: 2026,
   },
