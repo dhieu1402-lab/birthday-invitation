@@ -77,7 +77,7 @@ export const InvitationSection: React.FC = () => {
 
           {/* Invitation Body Text (Inclusive for Anh/Chị/Bạn) */}
           <div className="max-w-2xl mx-auto space-y-4">
-            <p className="text-base sm:text-lg text-[#0369a1] leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-[#0369a1] leading-relaxed font-normal whitespace-pre-line">
               {invitation.body}
             </p>
             <p className="text-sm sm:text-base text-[#1f6fac] italic font-light">

@@ -26,7 +26,7 @@ export const teacherEventConfig: EventConfig = {
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateSubtitle: "Kính mong {pronoun} sắp xếp thời gian quý báu tới tham dự",
-    arrivalReminder: "Đón tiếp Quý Thầy/Cô cùng cựu thành viên từ 17:40",
+    arrivalReminder: "Đón tiếp Quý Thầy/Cô từ 17:40",
     venueSubtitle: "Không gian trang trọng, ấm cúng cùng các thế hệ sinh viên",
     sectionSubtitle: "Thông tin chi tiết để {pronoun} thuận tiện sắp xếp thời gian tham dự buổi lễ",
     timelineSubtitle: "Các nội dung chính trong buổi Lễ Kỷ niệm Sinh nhật 18 năm CLB",
@@ -35,7 +35,7 @@ export const teacherEventConfig: EventConfig = {
         time: "17:40 – 18:00",
         title: "Đón khách",
         description:
-          "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô, cựu thành viên và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
+          "Ban Tổ Chức trân trọng đón tiếp Quý Thầy/Cô và ổn định chỗ ngồi trước giờ khai mạc (18:00).",
       },
       {
         time: "18:00 – 18:45",
@@ -62,7 +62,7 @@ export const teacherEventConfig: EventConfig = {
     badge: "THIỆP MỜI QUÝ THẦY/CÔ",
     headline: "TRÂN TRỌNG KÍNH MỜI",
     personalizedLabel: "Kính gửi:",
-    body: "Nhân dịp sinh nhật kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự buổi Lễ Kỷ Niệm của CLB. Đây là dịp đặc biệt để các thế hệ thành viên CLB cùng nhìn lại chặng đường đã qua, đồng thời bày tỏ lòng tri ân sâu sắc trước sự quan tâm, dìu dắt và đồng hành quý báu của Thầy/Cô đối với CLB trong suốt những năm qua.",
+    body: "Nhân dịp sinh nhật kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {guest} tới tham dự buổi Lễ Kỷ Niệm của CLB.\nĐây là dịp đặc biệt để các thế hệ thành viên CLB cùng nhìn lại chặng đường đã qua, đồng thời bày tỏ lòng tri ân sâu sắc trước sự quan tâm, dìu dắt và đồng hành quý báu của Thầy/Cô đối với CLB trong suốt những năm qua.",
     subText: "Sự hiện diện của {pronoun} là niềm vinh dự to lớn và là nguồn động viên tinh thần quý báu đối với tập thể Ban Chủ Nhiệm cùng toàn thể thành viên CLB Kỹ sư Kinh tế.",
     signatureTitle: "Thay mặt Ban Tổ Chức",
     signatureName: "Ban Chủ Nhiệm CEM - EEC",
@@ -130,7 +130,7 @@ export const teacherEventConfig: EventConfig = {
  */
 export const teacherPersonalizedOverrides = {
   invitation: {
-    body: "Nhân dịp kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {pronoun} tới tham dự Lễ Kỷ niệm Sinh nhật của CLB. Đây là dịp để các thế hệ sinh viên chúng em bày tỏ lòng tri ân sâu sắc trước sự quan tâm, dìu dắt và đồng hành quý báu của {pronoun} dành cho CLB trong suốt chặng đường vừa qua.",
+    body: "Nhân dịp kỷ niệm 18 năm thành lập, CLB Kỹ sư Kinh tế (CEM - EEC) trân trọng kính mời {pronoun} tới tham dự Lễ Kỷ niệm Sinh nhật của CLB.\nĐây là dịp để các thế hệ sinh viên chúng em bày tỏ lòng tri ân sâu sắc trước sự quan tâm, dìu dắt và đồng hành quý báu của {pronoun} dành cho CLB trong suốt chặng đường vừa qua.",
     subText: "Sự hiện diện của {pronoun} là niềm vinh dự to lớn và là nguồn động viên tinh thần quý báu đối với tập thể Ban Chủ Nhiệm cùng toàn thể thành viên CLB Kỹ sư Kinh tế.",
   },
   countdown: {
