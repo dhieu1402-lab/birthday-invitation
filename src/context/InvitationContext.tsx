@@ -156,7 +156,7 @@ export const InvitationProvider: React.FC<InvitationProviderProps> = ({
         : rawBaseConfig;
     const defaultSalutation =
       audience === 'teacher'
-        ? 'Quý\u00A0Thầy/Cô'
+        ? 'quý\u00A0Thầy/Cô'
         : audience === 'club'
           ? 'Quý\u00A0CLB'
           : 'Anh/Chị';

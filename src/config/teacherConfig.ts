@@ -26,7 +26,7 @@ export const teacherEventConfig: EventConfig = {
     editionLine1: "SINH NHẬT",
     editionLine2: "KỶ NIỆM 18 NĂM",
     dateSubtitle: "Kính mong {pronoun} sắp xếp thời gian quý báu tới tham dự",
-    arrivalReminder: "Đón tiếp Quý Thầy/Cô từ 17:40",
+    arrivalReminder: "Đón tiếp quý Thầy/Cô từ 17:40",
     venueSubtitle: "Không gian trang trọng, ấm cúng cùng các thế hệ sinh viên",
     sectionSubtitle: "Thông tin chi tiết để {pronoun} thuận tiện sắp xếp thời gian tham dự buổi lễ",
     timelineSubtitle: "Các nội dung chính trong buổi Lễ Kỷ niệm Sinh nhật 18 năm CLB",
@@ -47,7 +47,7 @@ export const teacherEventConfig: EventConfig = {
         time: "18:45 – 19:50",
         title: "Giao lưu và chúc mừng sinh nhật",
         description:
-          "Lắng nghe chia sẻ từ Quý Thầy/Cô, BCN F17 – F18, trình chiếu video quá trình hoạt động, tặng quà, cắt bánh sinh nhật và chụp ảnh lưu niệm.",
+          "Lắng nghe chia sẻ từ quý Thầy/Cô, BCN F17 – F18, trình chiếu video quá trình hoạt động, tặng quà, cắt bánh sinh nhật và chụp ảnh lưu niệm.",
       },
       {
         time: "19:50 – 20:00",
@@ -72,7 +72,7 @@ export const teacherEventConfig: EventConfig = {
     activeMessage:
       "Nhiệt liệt chào mừng {guest} đến tham dự Lễ Kỷ niệm Sinh nhật 18 năm CLB {shortName}. Kính chúc {pronoun} có những khoảnh khắc thật ấm áp và đáng nhớ!",
     bannerNote:
-      "Đón tiếp Quý Thầy/Cô từ 17:40 • Sự hiện diện của {pronoun} là niềm vinh hạnh của CLB",
+      "Đón tiếp quý Thầy/Cô từ 17:40 • Sự hiện diện của {pronoun} là niềm vinh hạnh của CLB",
   },
 
   memoriesSection: {
@@ -91,7 +91,7 @@ export const teacherEventConfig: EventConfig = {
     title: "Xác nhận tham dự",
     description:
       "Để Ban Tổ Chức chu đáo trong công tác đón tiếp và sắp xếp vị trí danh dự, kính mong {pronoun} xác nhận thông tin tham dự bên dưới.",
-    nameLabel: "Họ và tên Quý Thầy/Cô",
+    nameLabel: "Họ và tên quý Thầy/Cô",
     namePlaceholder: "VD: TS. Nguyễn Văn An - Bộ môn / Khoa Kinh tế và Quản lý Xây dựng",
     nameRequiredError: "Kính mong {pronoun} nhập họ tên để Ban Tổ Chức tiện đón tiếp.",
     phoneLabel: "Số điện thoại liên hệ",
