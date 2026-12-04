@@ -153,7 +153,7 @@ export const RSVPSection: React.FC = () => {
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#0c4a6e] tracking-tight font-display">
                   {rsvp.title}
                 </h2>
-                <p className="text-[#0369a1] text-sm sm:text-base mt-2.5 leading-relaxed max-w-sm mx-auto">
+                <p className="text-[#0369a1] text-sm sm:text-base mt-2.5 leading-relaxed max-w-lg mx-auto text-balance">
                   {rsvp.description}
                 </p>
               </div>
