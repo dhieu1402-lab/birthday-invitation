@@ -72,7 +72,7 @@ export const teacherEventConfig: EventConfig = {
     activeMessage:
       "Nhiệt liệt chào mừng {guest} đến tham dự Lễ Kỷ niệm Sinh nhật 18 năm CLB {shortName}. Kính chúc {pronoun} có những khoảnh khắc thật ấm áp và đáng nhớ!",
     bannerNote:
-      "Đón tiếp quý Thầy/Cô từ 17:40 • Sự hiện diện của {pronoun} là niềm vinh hạnh của CLB",
+      "Đón tiếp quý Thầy/Cô từ 17:40\nSự hiện diện của {pronoun} là niềm vinh hạnh của CLB",
   },
 
   memoriesSection: {

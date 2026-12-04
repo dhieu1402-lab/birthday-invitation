@@ -103,7 +103,7 @@ export const Countdown: React.FC = () => {
             <div className="text-4xl sm:text-5xl font-bold text-[#7dd3fc] font-display tabular-nums tracking-wider drop-shadow-[0_0_24px_rgba(125,211,252,0.45)]">
               {event.startTime}
             </div>
-            <p className="text-xs text-[#e0f2fe]/90 mt-2.5 font-medium">
+            <p className="text-xs text-[#e0f2fe]/90 mt-2.5 font-medium leading-relaxed whitespace-pre-line">
               {countdown.bannerNote}
             </p>
           </div>

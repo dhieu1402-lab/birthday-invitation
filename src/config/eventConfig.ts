@@ -225,7 +225,7 @@ export const eventConfig: EventConfig = {
 
   countdown: {
     activeMessage: "Chào mừng {guest} đến với ngày hội sinh nhật của {shortName}. Chúc {pronoun} có những phút giây thật trọn vẹn và đáng nhớ!",
-    bannerNote: "Đón khách và ổn định chỗ ngồi từ 17:40 • Rất mong {pronoun} có mặt đúng giờ",
+    bannerNote: "Đón khách và ổn định chỗ ngồi từ 17:40\nRất mong {pronoun} có mặt đúng giờ",
   },
 
   memoriesSection: {

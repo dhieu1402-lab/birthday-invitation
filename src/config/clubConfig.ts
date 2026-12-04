@@ -72,7 +72,7 @@ export const clubEventConfig: EventConfig = {
     activeMessage:
       "Nhiệt liệt chào mừng {guest} đến giao lưu và chung vui tại Sinh nhật 18 năm CLB {shortName}!",
     bannerNote:
-      "Đón tiếp đại diện các CLB từ 17:40 • Sự hiện diện của {pronoun} là niềm vinh hạnh của chúng mình",
+      "Đón tiếp đại diện các CLB từ 17:40\nSự hiện diện của {pronoun} là niềm vinh hạnh của chúng mình",
   },
 
   memoriesSection: {
