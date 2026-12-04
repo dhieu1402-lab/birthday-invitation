@@ -309,7 +309,7 @@ export const eventConfig: EventConfig = {
     guestGroup: "Anh/Chị cựu thành viên",
     attendancePrefix: "",
     title: "Xác nhận tham dự",
-    description: "Không gian buổi lễ có giới hạn chỗ ngồi, {pronoun} nhắn giúp CLB một dòng để BTC giữ đúng chỗ nhé.",
+    description: "Để đón tiếp một cách chu đáo nhất, {pronoun} vui lòng nhắn số lượng người tham dự bên dưới giúp CLB nhé.",
     nameLabel: "Tên của Anh/Chị",
     namePlaceholder: "Nhập họ tên (VD: Nguyễn Văn An)",
     nameRequiredError: "Vui lòng nhập tên của {pronoun}.",
