@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { birthdayAudioPlayer } from '../utils/audioPlayer';
 import { useInvitation } from '../context/useInvitation';
@@ -9,8 +9,8 @@ interface MusicControlProps {
 
 export const MusicControl: React.FC<MusicControlProps> = ({ isOpened }) => {
   const { config } = useInvitation();
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(() => birthdayAudioPlayer.getIsPlaying());
+  const hasAutoTriedRef = useRef(false);
 
   useEffect(() => {
     birthdayAudioPlayer.init(
@@ -20,18 +20,22 @@ export const MusicControl: React.FC<MusicControlProps> = ({ isOpened }) => {
   }, [config.music.audioUrl, config.music.useWebAudioSynthesizerFallback]);
 
   useEffect(() => {
-    if (isOpened && !hasInteracted) {
-      birthdayAudioPlayer.play().then((started) => {
-        setIsPlaying(started);
-        setHasInteracted(true);
-      });
+    return birthdayAudioPlayer.subscribe(setIsPlaying);
+  }, []);
+
+  useEffect(() => {
+    if (isOpened && !hasAutoTriedRef.current) {
+      hasAutoTriedRef.current = true;
+      if (!birthdayAudioPlayer.getShouldPlay()) {
+        void birthdayAudioPlayer.play();
+      }
     }
-  }, [isOpened, hasInteracted]);
+  }, [isOpened]);
 
   const handleToggle = () => {
+    hasAutoTriedRef.current = true;
     const nextState = birthdayAudioPlayer.toggle();
     setIsPlaying(nextState);
-    setHasInteracted(true);
   };
 
   if (!isOpened) return null;

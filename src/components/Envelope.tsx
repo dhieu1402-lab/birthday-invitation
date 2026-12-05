@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Mail, Sparkles, PartyPopper } from 'lucide-react';
 import { useInvitation } from '../context/useInvitation';
+import { birthdayAudioPlayer } from '../utils/audioPlayer';
 
 interface EnvelopeProps {
   onOpen: () => void;
@@ -16,6 +17,13 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onOpen }) => {
   const handleOpenClick = () => {
     if (isOpenAnimation) return;
     setIsOpenAnimation(true);
+
+    // Start/unlock audio synchronously inside the user tap gesture for iOS Safari / Messenger WebView
+    birthdayAudioPlayer.init(
+      config.music.audioUrl,
+      config.music.useWebAudioSynthesizerFallback
+    );
+    void birthdayAudioPlayer.play();
 
     const count = 200;
     const defaults = {
@@ -162,12 +170,17 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onOpen }) => {
             {/* Golden Wax Seal */}
             {!isOpenAnimation && (
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center">
-                <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-full sn2-gold-seal p-1 pulse-glow cursor-pointer">
+                <button
+                  type="button"
+                  onClick={handleOpenClick}
+                  aria-label="Mở thiệp mời"
+                  className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-full sn2-gold-seal p-1 pulse-glow cursor-pointer"
+                >
                   <div className="w-full h-full rounded-full border border-[#fff]/55 flex flex-col items-center justify-center font-display">
                     <span className="text-[10px] font-bold text-[#6b4708] tracking-wider">EEC</span>
                     <span className="text-xs font-bold text-[#5c3a06]">{sealEditionLabel}</span>
                   </div>
-                </div>
+                </button>
               </div>
             )}
           </div>

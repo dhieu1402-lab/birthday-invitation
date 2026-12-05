@@ -233,7 +233,7 @@ export const eventConfig: EventConfig = {
   },
 
   music: {
-    audioUrl: "./music/happy-birthday.mp3",
+    audioUrl: "", // Điền "./music/happy-birthday.mp3" nếu có file MP3 thật trong public/music/
     title: "Giai điệu Chúc mừng Sinh nhật",
     artist: "Nhạc nền CLB",
     useWebAudioSynthesizerFallback: true,

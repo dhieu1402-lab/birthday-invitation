@@ -15,29 +15,66 @@ class BirthdayAudioPlayer {
   private playAttemptId = 0;
   private audioCtx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private activeOscillators = new Set<OscillatorNode>();
+  private activeOscillators = new Set<AudioScheduledSourceNode>();
   private synthTimeoutId: number | null = null;
+  private listeners = new Set<(playing: boolean) => void>();
+
+  public subscribe(listener: (playing: boolean) => void): () => void {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  private notifyListeners() {
+    for (const listener of this.listeners) {
+      listener(this.isPlaying);
+    }
+  }
+
+  private enableIosPlaybackAudioSession() {
+    if (typeof navigator !== 'undefined' && 'audioSession' in navigator) {
+      try {
+        (navigator as Navigator & { audioSession?: { type: string } }).audioSession!.type = 'playback';
+      } catch {
+        // Ignore unsupported audioSession errors
+      }
+    }
+  }
 
   public init(url: string, useSynthFallback = true) {
     if (typeof window === 'undefined') return;
     this.useSynthFallback = useSynthFallback;
 
-    if (this.audio && this.currentUrl === url) return;
+    const trimmedUrl = url.trim();
+    if (!trimmedUrl) {
+      if (this.audio) {
+        this.audio.pause();
+        this.audio.src = '';
+        this.audio = null;
+      }
+      this.currentUrl = '';
+      this.audioLoadFailed = true;
+      return;
+    }
+
+    if (this.audio && this.currentUrl === trimmedUrl) return;
 
     if (this.audio) {
       this.audio.pause();
       this.audio.src = '';
     }
 
-    this.currentUrl = url;
+    this.currentUrl = trimmedUrl;
     this.audioLoadFailed = false;
-    this.audio = new Audio(url);
+    this.audio = new Audio(trimmedUrl);
     this.audio.loop = true;
     this.audio.preload = 'auto';
 
     this.audio.addEventListener('play', () => {
       if (this.shouldPlay) {
         this.isPlaying = true;
+        this.notifyListeners();
       } else {
         this.audio?.pause();
       }
@@ -46,6 +83,7 @@ class BirthdayAudioPlayer {
     this.audio.addEventListener('pause', () => {
       if (!this.isSynthesizing) {
         this.isPlaying = false;
+        this.notifyListeners();
       }
     });
 
@@ -58,10 +96,11 @@ class BirthdayAudioPlayer {
   public async play(): Promise<boolean> {
     if (this.isPlaying || this.isSynthesizing) return true;
 
+    this.enableIosPlaybackAudioSession();
     this.shouldPlay = true;
     const attemptId = ++this.playAttemptId;
 
-    // Try HTML5 Audio first
+    // Try HTML5 Audio first only when a real audio file is configured
     if (this.audio && !this.audioLoadFailed) {
       try {
         await this.audio.play();
@@ -70,6 +109,7 @@ class BirthdayAudioPlayer {
           return false;
         }
         this.isPlaying = true;
+        this.notifyListeners();
         return true;
       } catch {
         // Fallback to Web Audio synthesizer
@@ -78,16 +118,17 @@ class BirthdayAudioPlayer {
 
     if (!this.shouldPlay || attemptId !== this.playAttemptId || !this.useSynthFallback) {
       this.isPlaying = false;
+      this.notifyListeners();
       return false;
     }
 
     // Web Audio Synthesizer: Plays Happy Birthday music box tune
     try {
-      this.startSynthesizer();
-      this.isPlaying = this.isSynthesizing;
-      return this.isPlaying;
+      return await this.startSynthesizer(attemptId);
     } catch {
+      this.isSynthesizing = false;
       this.isPlaying = false;
+      this.notifyListeners();
       return false;
     }
   }
@@ -100,10 +141,11 @@ class BirthdayAudioPlayer {
     }
     this.stopSynthesizer();
     this.isPlaying = false;
+    this.notifyListeners();
   }
 
   public toggle(): boolean {
-    if (this.isPlaying || this.isSynthesizing || this.shouldPlay) {
+    if (this.isPlaying || this.isSynthesizing) {
       this.pause();
       return false;
     } else {
@@ -116,18 +158,63 @@ class BirthdayAudioPlayer {
     return this.isPlaying;
   }
 
-  // Chiptune / Music box Happy Birthday Melody
-  private startSynthesizer() {
-    if (this.isSynthesizing) return;
+  public getShouldPlay(): boolean {
+    return this.shouldPlay;
+  }
 
-    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
+  // Chiptune / Music box Happy Birthday Melody
+  private async startSynthesizer(attemptId: number): Promise<boolean> {
+    if (this.isSynthesizing) return this.isPlaying;
+
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return false;
 
     if (!this.audioCtx || this.audioCtx.state === 'closed') {
       this.audioCtx = new AudioContextClass();
+      this.audioCtx.onstatechange = () => {
+        if (!this.audioCtx) return;
+        const nextPlaying = this.isSynthesizing && this.audioCtx.state === 'running';
+        if (nextPlaying !== this.isPlaying) {
+          this.isPlaying = nextPlaying;
+          this.notifyListeners();
+        }
+      };
     }
-    if (this.audioCtx.state === 'suspended') {
-      void this.audioCtx.resume();
+
+    // Unlock iOS Safari / WKWebView AudioContext synchronously inside user gesture
+    const resumePromise = this.audioCtx.state === 'suspended' ? this.audioCtx.resume() : null;
+    try {
+      const unlockBuffer = this.audioCtx.createBuffer(1, 1, 22050);
+      const unlockSource = this.audioCtx.createBufferSource();
+      unlockSource.buffer = unlockBuffer;
+      unlockSource.connect(this.audioCtx.destination);
+      unlockSource.start(0);
+    } catch {
+      // Ignore silent unlock errors
+    }
+
+    if (resumePromise) {
+      try {
+        await resumePromise;
+      } catch {
+        // Ignore resume rejection; checked via audioCtx.state below
+      }
+    }
+
+    if (!this.shouldPlay || attemptId !== this.playAttemptId || !this.audioCtx) {
+      this.isSynthesizing = false;
+      this.isPlaying = false;
+      this.notifyListeners();
+      return false;
+    }
+
+    if (this.audioCtx.state !== 'running') {
+      this.isSynthesizing = false;
+      this.isPlaying = false;
+      this.notifyListeners();
+      return false;
     }
 
     this.masterGain = this.audioCtx.createGain();
@@ -135,7 +222,10 @@ class BirthdayAudioPlayer {
     this.masterGain.connect(this.audioCtx.destination);
 
     this.isSynthesizing = true;
+    this.isPlaying = true;
+    this.notifyListeners();
     this.playMelodyLoop();
+    return true;
   }
 
   private stopSynthesizer() {
